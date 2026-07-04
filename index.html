@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover"/>
+<title>The Tool Yard — Power Tools, Hand Tools & Consumables · South Africa</title>
+<meta name="description" content="South African tool store. Power tools, hand tools, consumables, fasteners, safety gear and workshop storage — shop by tool or by trade."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphite:#17191C; --steel:#242A2F; --steel-2:#39434B; --steel-deep:#0F1113;
+  --amber:#F4A100; --amber-2:#FFBB33; --torque:#E4610C;
+  --concrete:#F3F1EC; --paper:#FFFFFF; --ink:#1A1C1E; --mid:#5B6167; --soft:#8A9199;
+  --border:#E4E0D7; --line-dark:#2E353B; --ok:#2E7D46; --star:#F4A100;
+  --shadow:0 8px 26px rgba(15,17,19,.10); --shadow-lg:0 24px 60px rgba(15,17,19,.20);
+  --display:'Archivo',sans-serif; --font:'Inter',sans-serif;
+  --stripe:repeating-linear-gradient(-45deg,var(--amber) 0 10px,var(--graphite) 10px 20px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--concrete);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block} button{font-family:inherit;cursor:pointer;border:none;background:none} a{color:inherit;text-decoration:none} ul{list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.mobile-only{display:block} .desktop-only{display:none}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* ========= MOBILE TOPBAR ========= */
+.topbar-mobile{position:sticky;top:0;z-index:300;background:var(--graphite);color:#fff}
+.topbar-inner{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.hamburger{width:38px;height:38px;background:rgba(255,255,255,.10);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;flex-shrink:0;transition:background .2s}
+.hamburger:active{background:rgba(255,255,255,.22)}
+.hamburger span{width:16px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.brand{font-family:var(--display);font-weight:800;font-size:1.24rem;letter-spacing:-0.4px;white-space:nowrap;text-transform:uppercase}
+.brand em{font-style:normal;color:var(--amber)}
+.topbar-spacer{flex:1}
+.icon-btn{width:38px;height:38px;background:rgba(255,255,255,.10);border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;font-size:1.05rem;transition:background .2s,transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.cart-badge{position:absolute;top:-5px;right:-5px;background:var(--amber);color:var(--graphite);font-size:.62rem;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--graphite)}
+.search-row{padding:0 16px 12px}
+.search-box{position:relative}
+.search-box input{width:100%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 14px 11px 38px;color:#fff;font-size:.88rem;font-family:var(--font);outline:none;transition:background .2s,border-color .2s}
+.search-box input::placeholder{color:rgba(255,255,255,.6)}
+.search-box input:focus{background:rgba(255,255,255,.18);border-color:var(--amber)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.7;font-size:.9rem}
+.search-suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--paper);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:400;display:none;max-height:60vh;overflow-y:auto}
+.search-suggest.open{display:block}
+.suggest-item{display:flex;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);font-size:.85rem;font-weight:600;border-bottom:1px solid var(--border);transition:background .15s}
+.suggest-item:last-child{border-bottom:none} .suggest-item:active,.suggest-item:hover{background:var(--concrete)}
+.suggest-ic{width:26px;text-align:center}
+
+/* ========= SLIDE MENU ========= */
+.menu-overlay{position:fixed;inset:0;background:rgba(15,17,19,.55);backdrop-filter:blur(2px);z-index:900;opacity:0;pointer-events:none;transition:opacity .3s}
+.menu-overlay.open{opacity:1;pointer-events:all}
+.slide-menu{position:fixed;top:0;left:0;bottom:0;width:84vw;max-width:360px;background:var(--paper);z-index:901;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;display:flex;flex-direction:column}
+.slide-menu.open{transform:translateX(0)}
+.slide-menu-head{background:var(--graphite);color:#fff;padding:24px 20px 20px;position:relative;overflow:hidden}
+.slide-menu-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--stripe)}
+.slide-menu-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:rgba(255,255,255,.14);border-radius:8px;color:#fff;font-size:1rem;z-index:3}
+.slide-menu-head h3{font-family:var(--display);font-size:1.35rem;font-weight:800;margin-bottom:3px;text-transform:uppercase;letter-spacing:-.3px}
+.slide-menu-head p{font-size:.78rem;opacity:.75}
+.slide-cat{border-bottom:1px solid var(--border)}
+.slide-cat-trigger{display:flex;align-items:center;gap:12px;padding:15px 20px;font-weight:700;font-size:.94rem;color:var(--ink);width:100%;text-align:left;transition:background .15s}
+.slide-cat-trigger:active{background:var(--concrete)}
+.slide-cat-icon{width:34px;height:34px;border-radius:8px;background:var(--concrete);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.slide-cat-arrow{margin-left:auto;font-size:.7rem;color:var(--soft);transition:transform .25s}
+.slide-cat.open .slide-cat-arrow{transform:rotate(90deg);color:var(--torque)}
+.slide-sub{max-height:0;overflow:hidden;background:var(--concrete);transition:max-height .3s ease}
+.slide-cat.open .slide-sub{max-height:360px}
+.slide-sub a{display:block;padding:11px 20px 11px 66px;font-size:.85rem;color:var(--mid);font-weight:500;border-bottom:1px solid rgba(0,0,0,.04)}
+.slide-sub a:active{color:var(--torque)}
+.slide-menu-links{padding:8px 20px}
+.slide-menu-links a{display:flex;align-items:center;gap:10px;padding:13px 0;font-weight:600;font-size:.88rem;color:var(--ink);border-bottom:1px solid var(--border)}
+.wa-menu-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#25D366;color:#fff;border-radius:11px;padding:13px 16px;font-weight:700;font-size:.86rem;margin:16px 20px}
+
+/* ========= DESKTOP NAV ========= */
+.nav-desktop{display:none}
+.nav-bar{background:var(--graphite);color:#fff}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 4vw;height:74px;display:flex;align-items:center;gap:26px}
+.nav-logo{font-family:var(--display);font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.5px;white-space:nowrap;text-transform:uppercase}
+.nav-logo em{font-style:normal;color:var(--amber)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-dd{position:relative}
+.nav-link{display:flex;align-items:center;gap:5px;color:#fff;font-weight:600;font-size:.9rem;padding:9px 13px;border-radius:8px;transition:background .15s}
+.nav-link:hover{background:rgba(255,255,255,.1)}
+.nav-link .car{font-size:.6rem;opacity:.7;transition:transform .2s}
+.nav-dd.open .nav-link .car{transform:rotate(180deg)}
+.mega{position:absolute;top:calc(100% + 10px);left:-20px;background:var(--paper);border-radius:16px;box-shadow:var(--shadow-lg);border:1px solid var(--border);width:600px;padding:22px;display:none;grid-template-columns:repeat(3,1fr);gap:6px 18px;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+.nav-dd.open .mega{display:grid;opacity:1;transform:translateY(0)}
+.mega-col h4{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:.82rem;font-weight:800;color:var(--graphite);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--amber)}
+.mega-col a{display:block;padding:6px 4px;font-size:.84rem;color:var(--mid);font-weight:500;border-radius:6px;transition:color .15s,background .15s}
+.mega-col a:hover{color:var(--torque);background:var(--concrete)}
+.mega-col a.viewall{color:var(--graphite);font-weight:700;margin-top:4px}
+.nav-search{flex:1;max-width:340px;margin-left:auto;position:relative}
+.nav-search input{width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);border-radius:9px;padding:10px 14px 10px 38px;font-size:.86rem;font-family:var(--font);color:#fff;outline:none;transition:border-color .2s,background .2s}
+.nav-search input::placeholder{color:rgba(255,255,255,.6)}
+.nav-search input:focus{border-color:var(--amber);background:rgba(255,255,255,.16)}
+.nav-search .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.7;font-size:.9rem}
+.nav-search-suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:11px;box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow:hidden;display:none;z-index:600}
+.nav-search-suggest.open{display:block}
+.nav-search-suggest .suggest-item{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-icon-btn{width:42px;height:42px;border-radius:9px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff;transition:background .2s}
+.nav-icon-btn:hover{background:rgba(255,255,255,.2)}
+.nav-cart-btn{display:flex;align-items:center;gap:8px;background:var(--amber);color:var(--graphite);border-radius:9px;padding:10px 16px;font-weight:800;font-size:.86rem;position:relative;transition:background .2s}
+.nav-cart-btn:hover{background:var(--amber-2)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--torque);color:#fff;width:19px;height:19px;border-radius:50%;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--graphite)}
+
+/* ========= BOTTOM TAB BAR ========= */
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--border);display:flex;z-index:250;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;color:var(--soft);font-size:.62rem;font-weight:700;transition:color .2s}
+.tab-btn .tab-icon{font-size:1.16rem;transition:transform .2s}
+.tab-btn.active{color:var(--graphite)}
+.tab-btn.active .tab-icon{transform:translateY(-2px)}
+.tab-btn.active .tab-icon::after{content:"";display:block;width:16px;height:3px;background:var(--amber);border-radius:2px;margin:2px auto 0}
+
+/* ========= PAGES ========= */
+.page{display:none;padding-bottom:96px}
+.page.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ========= HERO ========= */
+.hero{background:var(--graphite);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(244,161,0,.18),transparent 55%)}
+.hero-inner{position:relative;padding:34px 20px 30px;max-width:1280px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.hero-eyebrow::before{content:"";width:26px;height:8px;background:var(--stripe)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:2.15rem;line-height:1.02;letter-spacing:-1px;text-transform:uppercase;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{font-size:.95rem;color:rgba(255,255,255,.78);max-width:460px;margin-bottom:20px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:13px 20px;font-weight:800;font-size:.9rem;transition:transform .15s,background .2s;font-family:var(--font)}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:var(--amber);color:var(--graphite)}
+.btn-amber:hover{background:var(--amber-2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.hero-stats{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap}
+.hero-stat b{font-family:var(--display);font-size:1.35rem;font-weight:800;color:#fff;display:block}
+.hero-stat span{font-size:.72rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px}
+
+/* ========= SECTIONS ========= */
+.section{padding:30px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.section-title{font-family:var(--display);font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:-.3px;color:var(--graphite)}
+.section-title small{display:block;font-family:var(--font);font-size:.78rem;font-weight:500;color:var(--mid);text-transform:none;letter-spacing:0;margin-top:2px}
+.section-link{font-size:.82rem;font-weight:700;color:var(--torque);white-space:nowrap}
+
+/* category tiles */
+.cat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat-tile{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .2s,box-shadow .2s;text-align:left}
+.cat-tile:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:var(--shadow)}
+.cat-tile .ic{font-size:1.9rem}
+.cat-tile b{font-family:var(--display);font-weight:800;font-size:1rem;text-transform:uppercase;color:var(--graphite);letter-spacing:-.2px}
+.cat-tile span{font-size:.76rem;color:var(--mid)}
+
+/* trade strip */
+.trade-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.trade-strip::-webkit-scrollbar{display:none}
+.trade-chip{flex-shrink:0;background:var(--graphite);color:#fff;border-radius:11px;padding:14px 16px;min-width:130px;display:flex;flex-direction:column;gap:6px;transition:background .2s,transform .15s}
+.trade-chip:hover{background:var(--steel);transform:translateY(-2px)}
+.trade-chip .ic{font-size:1.5rem}
+.trade-chip b{font-weight:700;font-size:.9rem}
+.trade-chip span{font-size:.7rem;color:rgba(255,255,255,.55)}
+
+/* product grid + cards */
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pcard{background:var(--paper);border:1px solid var(--border);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .2s,border-color .2s;position:relative}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d6d0c4}
+.pcard-media{aspect-ratio:1/1;background:linear-gradient(135deg,#f6f4ef,#eceae3);display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.pcard-media img{width:100%;height:100%;object-fit:cover}
+.pcard-badge{position:absolute;top:9px;left:9px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:4px 8px;border-radius:6px;color:#fff}
+.badge-hot{background:var(--torque)} .badge-sale{background:#C0392B} .badge-new{background:var(--ok)}
+.pcard-body{padding:11px 12px 12px;display:flex;flex-direction:column;flex:1}
+.pcard-brand{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--soft)}
+.pcard-name{font-size:.84rem;font-weight:600;color:var(--ink);line-height:1.3;margin:3px 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.2em}
+.pcard-rating{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--mid);margin-bottom:8px}
+.pcard-rating .stars{color:var(--star);letter-spacing:-1px}
+.pcard-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard-price b{font-family:var(--display);font-size:1.02rem;font-weight:800;color:var(--graphite)}
+.pcard-price s{display:block;font-size:.7rem;color:var(--soft)}
+.pcard-add{width:36px;height:36px;border-radius:9px;background:var(--graphite);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .12s}
+.pcard-add:hover{background:var(--torque)} .pcard-add:active{transform:scale(.9)}
+
+/* loyalty band */
+.loyalty{background:var(--graphite);color:#fff;border-radius:16px;padding:26px 22px;position:relative;overflow:hidden}
+.loyalty::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(244,161,0,.25),transparent 70%);border-radius:50%}
+.loyalty h3{font-family:var(--display);font-size:1.4rem;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.loyalty h3 em{font-style:normal;color:var(--amber)}
+.loyalty p{font-size:.86rem;color:rgba(255,255,255,.75);max-width:440px;margin-bottom:16px}
+.loyalty-tiers{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.ltier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;font-size:.78rem}
+.ltier b{display:block;font-family:var(--display);font-weight:800;color:var(--amber)}
+.join-row{display:flex;gap:8px;flex-wrap:wrap}
+.join-row input{flex:1;min-width:160px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);border-radius:9px;padding:12px 14px;color:#fff;font-family:var(--font);font-size:.86rem;outline:none}
+.join-row input::placeholder{color:rgba(255,255,255,.55)}
+
+/* reviews */
+.reviews-grid{display:grid;gap:12px}
+.review{background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:16px}
+.review .stars{color:var(--star);font-size:.85rem;letter-spacing:-1px;margin-bottom:8px}
+.review p{font-size:.85rem;color:var(--ink);margin-bottom:10px;line-height:1.5}
+.review .who{font-size:.76rem;color:var(--mid);font-weight:600}
+.review .who span{color:var(--soft);font-weight:500}
+
+/* trust row */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.trust-item{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;gap:11px;align-items:center}
+.trust-item .ic{font-size:1.5rem}
+.trust-item b{display:block;font-size:.84rem;font-weight:700;color:var(--graphite)}
+.trust-item span{font-size:.72rem;color:var(--mid)}
+
+/* ========= SHOP ========= */
+.shop-head{background:var(--paper);border-bottom:1px solid var(--border);padding:16px 0 0}
+.shop-title{font-family:var(--display);font-size:1.4rem;font-weight:800;text-transform:uppercase;color:var(--graphite);padding:0 20px}
+.shop-count{font-size:.78rem;color:var(--mid);padding:2px 20px 12px}
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:var(--concrete);border:1.5px solid var(--border);border-radius:20px;padding:8px 15px;font-size:.82rem;font-weight:700;color:var(--mid);white-space:nowrap;transition:all .18s}
+.chip.active{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.chip.trade.active{background:var(--torque);border-color:var(--torque)}
+.subcat-row{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none;border-top:1px solid var(--border);padding-top:12px}
+.subcat-row::-webkit-scrollbar{display:none}
+.subchip{flex-shrink:0;font-size:.8rem;font-weight:600;color:var(--mid);padding:6px 12px;border-radius:8px;white-space:nowrap;transition:all .15s}
+.subchip.active{background:var(--amber);color:var(--graphite);font-weight:800}
+.filter-label{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--soft);padding:0 20px 6px}
+.shop-body{padding:18px 20px 0}
+.empty{text-align:center;padding:50px 20px;color:var(--mid)}
+.empty .ic{font-size:2.4rem;margin-bottom:10px}
+
+/* ========= TRADES PAGE ========= */
+.trade-page-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px}
+.trade-card{background:var(--graphite);color:#fff;border-radius:14px;padding:22px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,background .2s;min-height:120px}
+.trade-card:hover{transform:translateY(-2px);background:var(--steel)}
+.trade-card .ic{font-size:2rem}
+.trade-card b{font-family:var(--display);font-weight:800;font-size:1.05rem;text-transform:uppercase}
+.trade-card span{font-size:.74rem;color:rgba(255,255,255,.6)}
+
+/* ========= ACCOUNT ========= */
+.acct-wrap{padding:20px}
+.acct-card{background:var(--graphite);color:#fff;border-radius:16px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.acct-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--stripe)}
+.acct-tier{display:inline-block;background:var(--amber);color:var(--graphite);font-family:var(--display);font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.acct-points{font-family:var(--display);font-size:2.4rem;font-weight:900;line-height:1}
+.acct-points small{font-size:.9rem;font-weight:600;color:rgba(255,255,255,.6)}
+.acct-progress{height:8px;background:rgba(255,255,255,.14);border-radius:5px;margin:14px 0 6px;overflow:hidden}
+.acct-progress i{display:block;height:100%;background:var(--amber);border-radius:5px;transition:width .5s}
+.acct-progress-label{font-size:.74rem;color:rgba(255,255,255,.65)}
+.acct-item{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
+.acct-item-icon{width:40px;height:40px;border-radius:9px;background:var(--concrete);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.acct-item-text h4{font-size:.86rem;font-weight:700;color:var(--graphite)}
+.acct-item-text p{font-size:.74rem;color:var(--mid)}
+.acct-item-arrow{margin-left:auto;color:var(--soft)}
+.acct-history{background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.acct-hist-row{display:flex;justify-content:space-between;padding:11px 14px;font-size:.8rem;border-bottom:1px solid var(--border)}
+.acct-hist-row:last-child{border-bottom:none}
+.acct-hist-row b{color:var(--ok)}
+
+/* ========= CART ========= */
+.cart-overlay{position:fixed;inset:0;background:rgba(15,17,19,.5);z-index:950;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;width:92vw;max-width:420px;background:var(--concrete);z-index:951;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{background:var(--graphite);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.cart-head h3{font-family:var(--display);font-size:1.15rem;font-weight:800;text-transform:uppercase}
+.cart-close{width:32px;height:32px;background:rgba(255,255,255,.14);border-radius:8px;color:#fff;font-size:1rem}
+.cart-items{flex:1;overflow-y:auto;padding:16px}
+.cart-line{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;gap:12px;margin-bottom:10px}
+.cart-line-media{width:56px;height:56px;border-radius:9px;background:var(--concrete);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.cart-line-info{flex:1;min-width:0}
+.cart-line-info h4{font-size:.82rem;font-weight:600;line-height:1.3;margin-bottom:2px}
+.cart-line-info .price{font-family:var(--display);font-weight:800;font-size:.9rem;color:var(--graphite)}
+.cart-line-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{width:26px;height:26px;border-radius:7px;background:var(--concrete);border:1px solid var(--border);font-size:1rem;color:var(--graphite);display:flex;align-items:center;justify-content:center}
+.qty-num{font-size:.85rem;font-weight:700;min-width:22px;text-align:center}
+.line-remove{margin-left:auto;font-size:.74rem;color:#C0392B;font-weight:600}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--mid)}
+.cart-empty .ic{font-size:2.6rem;margin-bottom:12px}
+.cart-foot{background:var(--paper);border-top:1px solid var(--border);padding:16px 20px 20px}
+.cart-total-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mid);margin-bottom:6px}
+.cart-total-row.grand{font-size:1.05rem;color:var(--graphite);font-weight:800;font-family:var(--display);margin:8px 0 14px}
+.checkout-btn{width:100%;background:var(--amber);color:var(--graphite);border-radius:11px;padding:15px;font-weight:800;font-size:.95rem;text-transform:uppercase;font-family:var(--display);letter-spacing:.3px;transition:background .2s}
+.checkout-btn:hover{background:var(--amber-2)}
+
+/* ========= MODAL ========= */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,17,19,.6);z-index:970;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--paper);border-radius:16px;width:100%;max-width:420px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.modal-head{background:var(--graphite);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-family:var(--display);font-size:1.1rem;font-weight:800;text-transform:uppercase}
+.modal-body{padding:20px}
+.modal-body label{display:block;font-size:.76rem;font-weight:700;color:var(--mid);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.modal-body input{width:100%;background:var(--concrete);border:1.5px solid var(--border);border-radius:9px;padding:12px 14px;font-size:.9rem;font-family:var(--font);margin-bottom:14px;outline:none;transition:border-color .2s}
+.modal-body input:focus{border-color:var(--amber);background:#fff}
+.pf-summary{background:var(--concrete);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.85rem}
+.pf-summary .row{display:flex;justify-content:space-between;margin-bottom:4px;color:var(--mid)}
+.pf-summary .row.total{font-weight:800;color:var(--graphite);font-family:var(--display);font-size:1rem;margin-top:6px}
+.pf-note{font-size:.72rem;color:var(--soft);text-align:center;margin-top:10px}
+
+/* ========= WHATSAPP FLOAT ========= */
+.wa-float{position:fixed;right:16px;bottom:76px;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--shadow-lg);z-index:240}
+
+/* ========= FOOTER ========= */
+.footer{background:var(--steel-deep);color:rgba(255,255,255,.7);padding:34px 0 26px;margin-top:20px}
+.footer-top{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:24px}
+.footer-brand .logo{font-family:var(--display);font-size:1.4rem;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:8px}
+.footer-brand .logo em{font-style:normal;color:var(--amber)}
+.footer-brand p{font-size:.82rem;max-width:320px;margin-bottom:12px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}
+.footer-col h5{font-family:var(--display);font-size:.82rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.footer-col a{display:block;font-size:.82rem;padding:5px 0;color:rgba(255,255,255,.7)}
+.footer-col a:hover{color:var(--amber)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font-size:.74rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+/* ========= TOAST ========= */
+.toast-wrap{position:fixed;left:0;right:0;bottom:86px;display:flex;justify-content:center;z-index:990;pointer-events:none}
+.toast{background:var(--graphite);color:#fff;padding:12px 20px;border-radius:11px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;max-width:88vw}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ========= DESKTOP ========= */
+@media (min-width:900px){
+  .mobile-only{display:none!important} .desktop-only{display:block}
+  .topbar-mobile{display:none} .tabbar{display:none} .wa-float{bottom:24px;right:24px}
+  .nav-desktop{display:block;position:sticky;top:0;z-index:300}
+  .page{padding-bottom:40px}
+  .hero-inner{padding:56px 4vw 50px}
+  .hero h1{font-size:3.4rem;max-width:720px}
+  .hero p{font-size:1.05rem}
+  .wrap{padding:0 4vw}
+  .section{padding:44px 0}
+  .section-title{font-size:1.8rem}
+  .cat-tiles{grid-template-columns:repeat(3,1fr);gap:16px}
+  .cat-tile{padding:24px 20px}
+  .prod-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .reviews-grid{grid-template-columns:repeat(3,1fr)}
+  .trust{grid-template-columns:repeat(4,1fr)}
+  .footer-top{grid-template-columns:2fr 1fr 1fr 1fr}
+  .shop-body{padding:24px 4vw 0}
+  .shop-title,.shop-count,.chip-row,.subcat-row,.filter-label{padding-left:4vw;padding-right:4vw}
+  .trade-page-grid{grid-template-columns:repeat(4,1fr);padding:24px 4vw}
+  .acct-wrap{padding:24px 4vw;max-width:760px}
+  .loyalty{padding:36px 32px}
+  .loyalty h3{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== MOBILE TOPBAR ===== -->
+<header class="topbar-mobile mobile-only">
+  <div class="topbar-inner">
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="brand" onclick="goHome()">TOOL<em>YARD</em></div>
+    <div class="topbar-spacer"></div>
+    <button class="icon-btn" onclick="openCart()" aria-label="Cart">🛒<span class="cart-badge" id="mCartBadge" style="display:none">0</span></button>
+  </div>
+  <div class="search-row">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="mSearch" placeholder="Search tools, bits, discs…" oninput="onSearchInput(this.value,'mSuggest')" onblur="setTimeout(function(){closeSuggest('mSuggest')},180)">
+      <div class="search-suggest" id="mSuggest"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SLIDE MENU ===== -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<nav class="slide-menu" id="slideMenu">
+  <div class="slide-menu-head">
+    <button class="slide-menu-close" onclick="closeMenu()">✕</button>
+    <h3>The Tool Yard</h3>
+    <p>Trade prices. Fast delivery across SA.</p>
+  </div>
+  <div id="menuCats"></div>
+  <div class="slide-menu-links">
+    <a onclick="goPage('trades');closeMenu()">🧱 Shop by trade</a>
+    <a onclick="goPage('account');closeMenu()">⭐ My TradePoints</a>
+    <a onclick="goHome();closeMenu()">🏠 Home</a>
+  </div>
+  <a class="wa-menu-btn" href="https://wa.me/27716430290?text=Hi%20Tool%20Yard!%20I%20need%20help." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+</nav>
+
+<!-- ===== DESKTOP NAV ===== -->
+<div class="nav-desktop">
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="goHome()">TOOL<em>YARD</em></div>
+      <div class="nav-links" id="navLinks"></div>
+      <div class="nav-search">
+        <span class="si">🔍</span>
+        <input type="text" id="dSearch" placeholder="Search the yard…" oninput="onSearchInput(this.value,'dSuggest')" onblur="setTimeout(function(){closeSuggest('dSuggest')},180)">
+        <div class="nav-search-suggest" id="dSuggest"></div>
+      </div>
+      <div class="nav-cta">
+        <a class="nav-icon-btn" href="https://wa.me/27716430290?text=Hi%20Tool%20Yard!%20I%20need%20help." target="_blank" rel="noopener" title="WhatsApp">💬</a>
+        <button class="nav-icon-btn" onclick="goPage('account')" title="Account">⭐</button>
+        <button class="nav-cart-btn" onclick="openCart()">🛒 Cart<span class="cart-count" id="dCartCount" style="display:none">0</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOME ===== -->
+<main class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Proudly stocked in South Africa</div>
+      <h1>Kit out the job.<br><em>Tools that show up.</em></h1>
+      <p>Power tools, hand tools and the consumables that keep them running — from Makita and Bosch to Tork Craft and Pratley. Shop by tool or by trade.</p>
+      <div class="hero-cta">
+        <button class="btn btn-amber" onclick="goShop()">Shop all tools</button>
+        <button class="btn btn-ghost" onclick="goPage('trades')">Shop by trade</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="statCount">0</b><span>Products in stock</span></div>
+        <div class="hero-stat"><b>6</b><span>Categories</span></div>
+        <div class="hero-stat"><b>48h</b><span>Nationwide delivery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">Shop by category<small>Every tool type under one roof</small></div>
+        <a class="section-link" onclick="goShop()">View all →</a>
+      </div>
+      <div class="cat-tiles" id="homeCats"></div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-head"><div class="section-title">Shop by trade</div><a class="section-link" onclick="goPage('trades')">All trades →</a></div>
+      <div class="trade-strip" id="tradeStrip"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-title">Best sellers<small>What's moving off the shelves</small></div><a class="section-link" onclick="goShop()">Shop →</a></div>
+      <div class="prod-grid" id="homeFeatured"></div>
+    </section>
+
+    <section class="section">
+      <div class="loyalty">
+        <h3>Earn <em>TradePoints</em></h3>
+        <p>Join free and earn 1 point for every R10 you spend. Climb from Apprentice to Master and unlock trade discounts.</p>
+        <div class="loyalty-tiers">
+          <div class="ltier"><b>Apprentice</b>0+ pts</div>
+          <div class="ltier"><b>Journeyman</b>100+ pts</div>
+          <div class="ltier"><b>Master</b>500+ pts</div>
+        </div>
+        <div class="join-row" id="joinRow">
+          <input type="text" id="loyaltyName" placeholder="Your name">
+          <button class="btn btn-amber" onclick="joinLoyalty()">Join free</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-title">From the workshop<small>Verified buyers</small></div></div>
+      <div class="reviews-grid" id="reviews"></div>
+    </section>
+
+    <section class="section">
+      <div class="trust">
+        <div class="trust-item"><span class="ic">🚚</span><div><b>48h delivery</b><span>Nationwide courier</span></div></div>
+        <div class="trust-item"><span class="ic">🔒</span><div><b>Secure checkout</b><span>PayFast protected</span></div></div>
+        <div class="trust-item"><span class="ic">🛠️</span><div><b>Trade brands</b><span>Genuine stock only</span></div></div>
+        <div class="trust-item"><span class="ic">💬</span><div><b>WhatsApp support</b><span>Real people, fast</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">TOOL<em>YARD</em></div>
+          <p>South Africa's straight-talking tool store. Power tools, hand tools and consumables for every trade.</p>
+          <div class="footer-socials"><a href="#" onclick="return false">f</a><a href="#" onclick="return false">📷</a><a href="https://wa.me/27716430290" target="_blank" rel="noopener">💬</a></div>
+        </div>
+        <div class="footer-col"><h5>Shop</h5><a onclick="setHomeCatNav('power')">Power Tools</a><a onclick="setHomeCatNav('hand')">Hand Tools</a><a onclick="setHomeCatNav('consumables')">Consumables</a><a onclick="setHomeCatNav('safety')">Safety Gear</a></div>
+        <div class="footer-col"><h5>Support</h5><a href="https://wa.me/27716430290" target="_blank" rel="noopener">WhatsApp us</a><a onclick="goPage('account')">TradePoints</a><a onclick="goShop()">Delivery info</a><a onclick="goShop()">Returns</a></div>
+        <div class="footer-col"><h5>Trades</h5><a onclick="setHomeTradeNav('woodwork')">Woodwork</a><a onclick="setHomeTradeNav('automotive')">Automotive</a><a onclick="setHomeTradeNav('electrical')">Electrical</a><a onclick="setHomeTradeNav('building')">Building</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Tool Yard. Demo store.</span><span>Prices in ZAR · Payments via PayFast</span></div>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== SHOP ===== -->
+<main class="page" id="page-shop">
+  <div class="shop-head">
+    <div class="shop-title" id="shopTitle">All Tools</div>
+    <div class="shop-count" id="shopCount"></div>
+    <div class="chip-row" id="catChips"></div>
+    <div class="filter-label">Filter by trade</div>
+    <div class="chip-row" id="tradeChips"></div>
+    <div class="subcat-row" id="subcatRow" style="display:none"></div>
+  </div>
+  <div class="shop-body">
+    <div class="prod-grid" id="shopGrid"></div>
+    <div class="empty" id="shopEmpty" style="display:none"><div class="ic">🔧</div><b>No matches</b><p>Try another category or clear the filters.</p></div>
+  </div>
+</main>
+
+<!-- ===== TRADES ===== -->
+<main class="page" id="page-trades">
+  <div class="shop-head"><div class="shop-title">Shop by trade</div><div class="shop-count">Pick your trade — we'll show the gear for it</div></div>
+  <div class="trade-page-grid" id="tradeGrid"></div>
+</main>
+
+<!-- ===== ACCOUNT ===== -->
+<main class="page" id="page-account">
+  <div class="acct-wrap" id="acctWrap"></div>
+</main>
+
+<!-- ===== CART ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head"><h3>Your cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSub">R0</span></div>
+    <div class="cart-total-row"><span>Delivery</span><span id="cartDelivery">R0</span></div>
+    <div class="cart-total-row grand"><span>Total</span><span id="cartGrand">R0</span></div>
+    <button class="checkout-btn" onclick="openCheckoutModal()">Checkout</button>
+  </div>
+</aside>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>Checkout</h3><button class="cart-close" onclick="closeCheckoutModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="pf-summary" id="pfSummary"></div>
+      <label>First name</label><input type="text" id="pfFirstName" placeholder="e.g. Sipho">
+      <label>Last name</label><input type="text" id="pfLastName" placeholder="e.g. Dlamini">
+      <label>Email</label><input type="email" id="pfEmail" placeholder="you@email.co.za">
+      <button class="checkout-btn" onclick="submitToPayfast()">Pay with PayFast</button>
+      <div class="pf-note">You'll be redirected to PayFast to complete payment securely.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden PayFast form -->
+<form id="payfastForm" action="https://www.payfast.co.za/eng/process" method="POST" style="display:none">
+  <input type="hidden" name="merchant_id" value="YOUR_MERCHANT_ID">
+  <input type="hidden" name="merchant_key" value="YOUR_MERCHANT_KEY">
+  <input type="hidden" name="return_url" value="">
+  <input type="hidden" name="cancel_url" value="">
+  <input type="hidden" name="notify_url" value="">
+  <input type="hidden" name="name_first" id="pf_first" value="">
+  <input type="hidden" name="name_last" id="pf_last" value="">
+  <input type="hidden" name="email_address" id="pf_email" value="">
+  <input type="hidden" name="amount" id="pf_amount" value="">
+  <input type="hidden" name="item_name" id="pf_item" value="The Tool Yard order">
+</form>
+
+<!-- ===== BOTTOM TABS ===== -->
+<nav class="tabbar mobile-only">
+  <button class="tab-btn active" id="tab-home" onclick="goHome()"><span class="tab-icon">🏠</span>Home</button>
+  <button class="tab-btn" id="tab-shop" onclick="goShop()"><span class="tab-icon">🧰</span>Shop</button>
+  <button class="tab-btn" id="tab-trades" onclick="goPage('trades')"><span class="tab-icon">🧱</span>Trades</button>
+  <button class="tab-btn" id="tab-account" onclick="goPage('account')"><span class="tab-icon">⭐</span>Points</button>
+</nav>
+
+<a class="wa-float mobile-only" href="https://wa.me/27716430290?text=Hi%20Tool%20Yard!%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">💬</a>
+
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<script>
+/* ===== on-screen error catcher ===== */
+(function(){
+  function showErr(msg){
+    try{
+      var b=document.getElementById("tyErrBar");
+      if(!b){ b=document.createElement("div"); b.id="tyErrBar";
+        b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#c0392b;color:#fff;font:12px/1.45 monospace;padding:10px 12px;white-space:pre-wrap";
+        (document.body||document.documentElement).appendChild(b);
+      }
+      b.textContent="⚠ Site error: "+msg+"  — please screenshot this.";
+    }catch(e){}
+  }
+  window.__tyErr=showErr;
+  window.addEventListener("error",function(e){ showErr((e.message||"script error")+(e.lineno?" (line "+e.lineno+")":"")); });
+  window.addEventListener("unhandledrejection",function(e){ var r=e&&e.reason; showErr("promise: "+((r&&(r.message||r))||"unknown")); });
+})();
+
+/* ===== data ===== */
+const FALLBACK_PRODUCTS = [{"id": 1, "name": "Bosch GSB 13 RE Impact Drill 600W", "brand": "Bosch", "cat": "power", "sub": "drills", "price": 899, "orig": null, "rating": 4.6, "rev": 210, "icon": "🔌", "trade": "building", "desc": "13mm keyed impact drill for masonry, wood and metal.", "badge": "hot", "image": "images/products/bosch-gsb-13-re-impact-drill-600w.jpg"}, {"id": 2, "name": "Makita HP1631K Impact Drill 710W", "brand": "Makita", "cat": "power", "sub": "drills", "price": 1099, "orig": null, "rating": 4.7, "rev": 340, "icon": "🔌", "trade": "building", "desc": "Reliable corded impact drill with carry case.", "badge": null, "image": "images/products/makita-hp1631k-impact-drill-710w.jpg"}, {"id": 3, "name": "DeWalt DCD771 18V Cordless Drill Driver", "brand": "DeWalt", "cat": "power", "sub": "drills", "price": 1899, "orig": null, "rating": 4.8, "rev": 512, "icon": "🔌", "trade": "general", "desc": "Two-speed brushed drill driver, battery and charger included.", "badge": "hot", "image": "images/products/dewalt-dcd771-18v-cordless-drill-driver.jpg"}, {"id": 4, "name": "Ryobi R18DD3 ONE+ Drill Driver 18V", "brand": "Ryobi", "cat": "power", "sub": "drills", "price": 1299, "orig": null, "rating": 4.5, "rev": 288, "icon": "🔌", "trade": "general", "desc": "Part of the ONE+ system — one battery, dozens of tools.", "badge": null, "image": "images/products/ryobi-r18dd3-one-drill-driver-18v.jpg"}, {"id": 5, "name": "Makita DHP484 18V Brushless Combi Drill", "brand": "Makita", "cat": "power", "sub": "drills", "price": 2799, "orig": null, "rating": 4.9, "rev": 176, "icon": "🔌", "trade": "building", "desc": "Brushless motor for longer runtime and more torque.", "badge": null, "image": "images/products/makita-dhp484-18v-brushless-combi-drill.jpg"}, {"id": 6, "name": "Ingco Impact Drill 680W", "brand": "Ingco", "cat": "power", "sub": "drills", "price": 449, "orig": null, "rating": 4.2, "rev": 401, "icon": "🔌", "trade": "general", "desc": "Budget-friendly impact drill for occasional DIY.", "badge": null, "image": "images/products/ingco-impact-drill-680w.jpg"}, {"id": 7, "name": "Bosch GSR 12V-15 Cordless Drill", "brand": "Bosch", "cat": "power", "sub": "drills", "price": 1599, "orig": null, "rating": 4.7, "rev": 133, "icon": "🔌", "trade": "electrical", "desc": "Compact 12V drill that fits into tight spaces.", "badge": null, "image": "images/products/bosch-gsr-12v-15-cordless-drill.jpg"}, {"id": 8, "name": "DeWalt DCD996 18V Brushless Hammer Drill", "brand": "DeWalt", "cat": "power", "sub": "drills", "price": 3499, "orig": null, "rating": 4.8, "rev": 98, "icon": "🔌", "trade": "building", "desc": "Three-mode brushless hammer drill for heavy work.", "badge": null, "image": "images/products/dewalt-dcd996-18v-brushless-hammer-drill.jpg"}, {"id": 9, "name": "Total Cordless Drill 20V", "brand": "Total", "cat": "power", "sub": "drills", "price": 899, "orig": null, "rating": 4.3, "rev": 220, "icon": "🔌", "trade": "general", "desc": "Affordable 20V drill with LED work light.", "badge": null, "image": "images/products/total-cordless-drill-20v.jpg"}, {"id": 10, "name": "Milwaukee M18 FUEL Percussion Drill", "brand": "Milwaukee", "cat": "power", "sub": "drills", "price": 4299, "orig": null, "rating": 4.9, "rev": 87, "icon": "🔌", "trade": "metalwork", "desc": "Professional-grade percussion drill with REDLINK protection.", "badge": null, "image": "images/products/milwaukee-m18-fuel-percussion-drill.jpg"}, {"id": 11, "name": "Makita HS7601 Circular Saw 190mm 1200W", "brand": "Makita", "cat": "power", "sub": "saws", "price": 1799, "orig": null, "rating": 4.7, "rev": 264, "icon": "🪚", "trade": "woodwork", "desc": "190mm blade with bevel cutting to 45 degrees.", "badge": "hot", "image": "images/products/makita-hs7601-circular-saw-190mm-1200w.jpg"}, {"id": 12, "name": "Bosch GKS 190 Circular Saw 1400W", "brand": "Bosch", "cat": "power", "sub": "saws", "price": 1999, "orig": null, "rating": 4.6, "rev": 189, "icon": "🪚", "trade": "woodwork", "desc": "Powerful 1400W motor for clean rip and cross cuts.", "badge": null, "image": "images/products/bosch-gks-190-circular-saw-1400w.jpg"}, {"id": 13, "name": "DeWalt DWE560 Circular Saw 184mm", "brand": "DeWalt", "cat": "power", "sub": "saws", "price": 2099, "orig": null, "rating": 4.7, "rev": 143, "icon": "🪚", "trade": "woodwork", "desc": "Lightweight saw with high-visibility cut line.", "badge": null, "image": "images/products/dewalt-dwe560-circular-saw-184mm.jpg"}, {"id": 14, "name": "Makita 4350CT Jigsaw 720W", "brand": "Makita", "cat": "power", "sub": "saws", "price": 1699, "orig": null, "rating": 4.8, "rev": 121, "icon": "🪚", "trade": "woodwork", "desc": "Orbital jigsaw with tool-less blade change.", "badge": null, "image": "images/products/makita-4350ct-jigsaw-720w.jpg"}, {"id": 15, "name": "Bosch GST 8000 E Jigsaw", "brand": "Bosch", "cat": "power", "sub": "saws", "price": 1499, "orig": null, "rating": 4.5, "rev": 210, "icon": "🪚", "trade": "general", "desc": "Variable-speed jigsaw for curved and straight cuts.", "badge": null, "image": "images/products/bosch-gst-8000-e-jigsaw.jpg"}, {"id": 16, "name": "Ryobi RJS750 Jigsaw 500W", "brand": "Ryobi", "cat": "power", "sub": "saws", "price": 649, "orig": null, "rating": 4.3, "rev": 176, "icon": "🪚", "trade": "general", "desc": "Entry-level jigsaw for home projects.", "badge": null, "image": "images/products/ryobi-rjs750-jigsaw-500w.jpg"}, {"id": 17, "name": "DeWalt DWE305 Reciprocating Saw", "brand": "DeWalt", "cat": "power", "sub": "saws", "price": 1899, "orig": null, "rating": 4.6, "rev": 98, "icon": "🪚", "trade": "building", "desc": "Demolition saw with tool-free blade release.", "badge": null, "image": "images/products/dewalt-dwe305-reciprocating-saw.jpg"}, {"id": 18, "name": "Makita LS1040 Mitre Saw 260mm", "brand": "Makita", "cat": "power", "sub": "saws", "price": 3499, "orig": null, "rating": 4.8, "rev": 76, "icon": "🪚", "trade": "woodwork", "desc": "Compound mitre saw for accurate angled cuts.", "badge": null, "image": "images/products/makita-ls1040-mitre-saw-260mm.jpg"}, {"id": 19, "name": "Ryobi RTS1800 Table Saw", "brand": "Ryobi", "cat": "power", "sub": "saws", "price": 3999, "orig": null, "rating": 4.4, "rev": 54, "icon": "🪚", "trade": "woodwork", "desc": "Portable table saw with rip fence and mitre gauge.", "badge": null, "image": "images/products/ryobi-rts1800-table-saw.jpg"}, {"id": 20, "name": "Bosch GKS 12V-26 Cordless Circular Saw", "brand": "Bosch", "cat": "power", "sub": "saws", "price": 2799, "orig": null, "rating": 4.6, "rev": 61, "icon": "🪚", "trade": "woodwork", "desc": "Compact cordless saw for on-site cutting.", "badge": null, "image": "images/products/bosch-gks-12v-26-cordless-circular-saw.jpg"}, {"id": 21, "name": "Bosch GWS 750 Angle Grinder 115mm", "brand": "Bosch", "cat": "power", "sub": "grinders", "price": 799, "orig": null, "rating": 4.7, "rev": 430, "icon": "⚙️", "trade": "metalwork", "desc": "Everyday 115mm grinder with restart protection.", "badge": "hot", "image": "images/products/bosch-gws-750-angle-grinder-115mm.jpg"}, {"id": 22, "name": "Makita GA4530 Angle Grinder 115mm 720W", "brand": "Makita", "cat": "power", "sub": "grinders", "price": 899, "orig": null, "rating": 4.8, "rev": 388, "icon": "⚙️", "trade": "metalwork", "desc": "Slim body grip for comfortable extended use.", "badge": null, "image": "images/products/makita-ga4530-angle-grinder-115mm-720w.jpg"}, {"id": 23, "name": "DeWalt DWE4157 Angle Grinder 125mm", "brand": "DeWalt", "cat": "power", "sub": "grinders", "price": 1099, "orig": null, "rating": 4.6, "rev": 154, "icon": "⚙️", "trade": "metalwork", "desc": "125mm grinder with dust ejection system.", "badge": null, "image": "images/products/dewalt-dwe4157-angle-grinder-125mm.jpg"}, {"id": 24, "name": "Ryobi EAG1150 Angle Grinder", "brand": "Ryobi", "cat": "power", "sub": "grinders", "price": 549, "orig": null, "rating": 4.2, "rev": 233, "icon": "⚙️", "trade": "general", "desc": "Affordable grinder for cutting and grinding.", "badge": null, "image": "images/products/ryobi-eag1150-angle-grinder.jpg"}, {"id": 25, "name": "Ingco Angle Grinder 850W", "brand": "Ingco", "cat": "power", "sub": "grinders", "price": 399, "orig": null, "rating": 4.1, "rev": 312, "icon": "⚙️", "trade": "general", "desc": "Budget grinder for light metal and masonry.", "badge": null, "image": "images/products/ingco-angle-grinder-850w.jpg"}, {"id": 26, "name": "Makita 9565CV Angle Grinder 125mm 1400W", "brand": "Makita", "cat": "power", "sub": "grinders", "price": 1699, "orig": null, "rating": 4.8, "rev": 92, "icon": "⚙️", "trade": "metalwork", "desc": "High-power grinder with variable speed dial.", "badge": null, "image": "images/products/makita-9565cv-angle-grinder-125mm-1400w.jpg"}, {"id": 27, "name": "Metabo W 2200 Angle Grinder 230mm", "brand": "Metabo", "cat": "power", "sub": "grinders", "price": 2299, "orig": null, "rating": 4.7, "rev": 47, "icon": "⚙️", "trade": "building", "desc": "Large 230mm grinder for heavy cutting.", "badge": null, "image": "images/products/metabo-w-2200-angle-grinder-230mm.jpg"}, {"id": 28, "name": "DeWalt DCG405 18V Cordless Grinder", "brand": "DeWalt", "cat": "power", "sub": "grinders", "price": 2599, "orig": null, "rating": 4.7, "rev": 68, "icon": "⚙️", "trade": "metalwork", "desc": "Brushless cordless grinder with kickback brake.", "badge": null, "image": "images/products/dewalt-dcg405-18v-cordless-grinder.jpg"}, {"id": 29, "name": "Makita BO5031 Random Orbit Sander 125mm", "brand": "Makita", "cat": "power", "sub": "sanders", "price": 1299, "orig": null, "rating": 4.8, "rev": 143, "icon": "🌀", "trade": "woodwork", "desc": "Smooth 125mm random orbit for fine finishing.", "badge": null, "image": "images/products/makita-bo5031-random-orbit-sander-125mm.jpg"}, {"id": 30, "name": "Bosch GEX 125-1 AE Orbital Sander", "brand": "Bosch", "cat": "power", "sub": "sanders", "price": 1499, "orig": null, "rating": 4.7, "rev": 121, "icon": "🌀", "trade": "woodwork", "desc": "Micro-filter dust box keeps the workspace clean.", "badge": "hot", "image": "images/products/bosch-gex-125-1-ae-orbital-sander.jpg"}, {"id": 31, "name": "DeWalt DWE6423 Random Orbit Sander", "brand": "DeWalt", "cat": "power", "sub": "sanders", "price": 1199, "orig": null, "rating": 4.6, "rev": 88, "icon": "🌀", "trade": "woodwork", "desc": "Low-profile height for close-to-surface control.", "badge": null, "image": "images/products/dewalt-dwe6423-random-orbit-sander.jpg"}, {"id": 32, "name": "Ryobi ROS300 Orbital Sander", "brand": "Ryobi", "cat": "power", "sub": "sanders", "price": 549, "orig": null, "rating": 4.3, "rev": 176, "icon": "🌀", "trade": "general", "desc": "Compact palm sander for quick jobs.", "badge": null, "image": "images/products/ryobi-ros300-orbital-sander.jpg"}, {"id": 33, "name": "Makita 9403 Belt Sander 100mm", "brand": "Makita", "cat": "power", "sub": "sanders", "price": 2799, "orig": null, "rating": 4.8, "rev": 54, "icon": "🌀", "trade": "woodwork", "desc": "Powerful belt sander for stock removal.", "badge": null, "image": "images/products/makita-9403-belt-sander-100mm.jpg"}, {"id": 34, "name": "Bosch PBS 75 A Belt Sander", "brand": "Bosch", "cat": "power", "sub": "sanders", "price": 1699, "orig": null, "rating": 4.5, "rev": 67, "icon": "🌀", "trade": "woodwork", "desc": "75mm belt with integrated dust extraction.", "badge": null, "image": "images/products/bosch-pbs-75-a-belt-sander.jpg"}, {"id": 35, "name": "Bosch GOP 30-28 Multi-Cutter", "brand": "Bosch", "cat": "power", "sub": "multitools", "price": 1999, "orig": null, "rating": 4.7, "rev": 76, "icon": "🔧", "trade": "general", "desc": "Oscillating multi-tool for cutting, sanding and scraping.", "badge": null, "image": "images/products/bosch-gop-30-28-multi-cutter.jpg"}, {"id": 36, "name": "DeWalt DWE315 Oscillating Multi-Tool", "brand": "DeWalt", "cat": "power", "sub": "multitools", "price": 1599, "orig": null, "rating": 4.6, "rev": 54, "icon": "🔧", "trade": "general", "desc": "Quick-change accessory system, 29,000 opm.", "badge": null, "image": "images/products/dewalt-dwe315-oscillating-multi-tool.jpg"}, {"id": 37, "name": "Makita TM3010C Multi-Tool", "brand": "Makita", "cat": "power", "sub": "multitools", "price": 1899, "orig": null, "rating": 4.8, "rev": 43, "icon": "🔧", "trade": "general", "desc": "Constant-speed control under load.", "badge": null, "image": "images/products/makita-tm3010c-multi-tool.jpg"}, {"id": 38, "name": "Ryobi R18MT ONE+ Multi-Tool", "brand": "Ryobi", "cat": "power", "sub": "multitools", "price": 1299, "orig": null, "rating": 4.4, "rev": 61, "icon": "🔧", "trade": "general", "desc": "Cordless multi-tool on the ONE+ platform.", "badge": null, "image": "images/products/ryobi-r18mt-one-multi-tool.jpg"}, {"id": 39, "name": "Ingco Air Compressor 24L 1.5HP", "brand": "Ingco", "cat": "power", "sub": "air", "price": 1799, "orig": null, "rating": 4.3, "rev": 132, "icon": "💨", "trade": "automotive", "desc": "Oil-lubricated 24L tank for inflating and spraying.", "badge": "hot", "image": "images/products/ingco-air-compressor-24l-1-5hp.jpg"}, {"id": 40, "name": "Bosch Universal Air Compressor 50L", "brand": "Bosch", "cat": "power", "sub": "air", "price": 3499, "orig": null, "rating": 4.6, "rev": 64, "icon": "💨", "trade": "automotive", "desc": "50L tank with dual pressure gauges.", "badge": null, "image": "images/products/bosch-universal-air-compressor-50l.jpg"}, {"id": 41, "name": "Makita Air Compressor 8L", "brand": "Makita", "cat": "power", "sub": "air", "price": 2299, "orig": null, "rating": 4.5, "rev": 38, "icon": "💨", "trade": "general", "desc": "Portable low-noise compressor for finishing work.", "badge": null, "image": "images/products/makita-air-compressor-8l.jpg"}, {"id": 42, "name": "Total Air Impact Wrench 1/2\"", "brand": "Total", "cat": "power", "sub": "air", "price": 899, "orig": null, "rating": 4.2, "rev": 97, "icon": "💨", "trade": "automotive", "desc": "Air-driven impact wrench for wheel nuts and bolts.", "badge": null, "image": "images/products/total-air-impact-wrench-1-2.jpg"}, {"id": 43, "name": "Ryobi Air Nailer & Stapler", "brand": "Ryobi", "cat": "power", "sub": "air", "price": 1199, "orig": null, "rating": 4.4, "rev": 52, "icon": "💨", "trade": "woodwork", "desc": "2-in-1 brad nailer and stapler for trim work.", "badge": null, "image": "images/products/ryobi-air-nailer-stapler.jpg"}, {"id": 44, "name": "Stanley 6-Piece Screwdriver Set", "brand": "Stanley", "cat": "hand", "sub": "screwdrivers", "price": 249, "orig": null, "rating": 4.7, "rev": 410, "icon": "🪛", "trade": "general", "desc": "Cushion-grip slotted and Phillips drivers.", "badge": "hot", "image": "images/products/stanley-6-piece-screwdriver-set.jpg"}, {"id": 45, "name": "Bahco Ergo Screwdriver Set 7pc", "brand": "Bahco", "cat": "hand", "sub": "screwdrivers", "price": 599, "orig": null, "rating": 4.8, "rev": 143, "icon": "🪛", "trade": "electrical", "desc": "Ergonomic handles that reduce hand fatigue.", "badge": null, "image": "images/products/bahco-ergo-screwdriver-set-7pc.jpg"}, {"id": 46, "name": "Gedore Precision Screwdriver Set", "brand": "Gedore", "cat": "hand", "sub": "screwdrivers", "price": 449, "orig": null, "rating": 4.7, "rev": 76, "icon": "🪛", "trade": "electrical", "desc": "Fine-tip drivers for electronics and small fixings.", "badge": null, "image": "images/products/gedore-precision-screwdriver-set.jpg"}, {"id": 47, "name": "Tork Craft Screwdriver Set 12pc", "brand": "Tork Craft", "cat": "hand", "sub": "screwdrivers", "price": 199, "orig": null, "rating": 4.3, "rev": 288, "icon": "🪛", "trade": "general", "desc": "Value set covering everyday driver sizes.", "badge": null, "image": "images/products/tork-craft-screwdriver-set-12pc.jpg"}, {"id": 48, "name": "Wera Kraftform Screwdriver Set", "brand": "Wera", "cat": "hand", "sub": "screwdrivers", "price": 899, "orig": null, "rating": 4.9, "rev": 54, "icon": "🪛", "trade": "general", "desc": "Premium drivers with Lasertip anti-cam-out grip.", "badge": null, "image": "images/products/wera-kraftform-screwdriver-set.jpg"}, {"id": 49, "name": "Stanley FatMax Insulated Screwdriver Set", "brand": "Stanley", "cat": "hand", "sub": "screwdrivers", "price": 399, "orig": null, "rating": 4.6, "rev": 121, "icon": "🪛", "trade": "electrical", "desc": "VDE insulated to 1000V for live electrical work.", "badge": null, "image": "images/products/stanley-fatmax-insulated-screwdriver-set.jpg"}, {"id": 50, "name": "Gedore Combination Spanner Set 12pc", "brand": "Gedore", "cat": "hand", "sub": "spanners", "price": 1299, "orig": null, "rating": 4.8, "rev": 88, "icon": "🔧", "trade": "metalwork", "desc": "Chrome-vanadium spanners, 8-19mm.", "badge": null, "image": "images/products/gedore-combination-spanner-set-12pc.jpg"}, {"id": 51, "name": "Stanley Socket Set 1/2\" 24pc", "brand": "Stanley", "cat": "hand", "sub": "spanners", "price": 699, "orig": null, "rating": 4.6, "rev": 320, "icon": "🔧", "trade": "automotive", "desc": "Metric sockets with ratchet and extension bars.", "badge": "hot", "image": "images/products/stanley-socket-set-1-2-24pc.jpg"}, {"id": 52, "name": "Bahco Combination Spanner Set 8-19mm", "brand": "Bahco", "cat": "hand", "sub": "spanners", "price": 899, "orig": null, "rating": 4.7, "rev": 143, "icon": "🔧", "trade": "general", "desc": "Slim-profile spanners for tight access.", "badge": null, "image": "images/products/bahco-combination-spanner-set-8-19mm.jpg"}, {"id": 53, "name": "Tork Craft Socket Set 40pc", "brand": "Tork Craft", "cat": "hand", "sub": "spanners", "price": 449, "orig": null, "rating": 4.3, "rev": 210, "icon": "🔧", "trade": "general", "desc": "Comprehensive socket set in a blow-moulded case.", "badge": null, "image": "images/products/tork-craft-socket-set-40pc.jpg"}, {"id": 54, "name": "Gedore Torque Wrench 1/2\" 40-200Nm", "brand": "Gedore", "cat": "hand", "sub": "spanners", "price": 1899, "orig": null, "rating": 4.8, "rev": 54, "icon": "🔧", "trade": "automotive", "desc": "Click-type torque wrench with clear scale.", "badge": null, "image": "images/products/gedore-torque-wrench-1-2-40-200nm.jpg"}, {"id": 55, "name": "Stanley Adjustable Wrench 250mm", "brand": "Stanley", "cat": "hand", "sub": "spanners", "price": 199, "orig": null, "rating": 4.5, "rev": 176, "icon": "🔧", "trade": "plumbing", "desc": "Wide-opening adjustable jaw for pipe fittings.", "badge": null, "image": "images/products/stanley-adjustable-wrench-250mm.jpg"}, {"id": 56, "name": "Sidchrome Socket Set 1/2\" 26pc", "brand": "Sidchrome", "cat": "hand", "sub": "spanners", "price": 1599, "orig": null, "rating": 4.9, "rev": 43, "icon": "🔧", "trade": "automotive", "desc": "Professional socket set with lifetime finish.", "badge": null, "image": "images/products/sidchrome-socket-set-1-2-26pc.jpg"}, {"id": 57, "name": "Ingco Combination Spanner Set 14pc", "brand": "Ingco", "cat": "hand", "sub": "spanners", "price": 299, "orig": null, "rating": 4.2, "rev": 261, "icon": "🔧", "trade": "general", "desc": "Budget spanner roll for the home garage.", "badge": null, "image": "images/products/ingco-combination-spanner-set-14pc.jpg"}, {"id": 58, "name": "Knipex Combination Pliers 180mm", "brand": "Knipex", "cat": "hand", "sub": "pliers", "price": 399, "orig": null, "rating": 4.9, "rev": 132, "icon": "🔧", "trade": "electrical", "desc": "German-made pliers with precision cutting edges.", "badge": "hot", "image": "images/products/knipex-combination-pliers-180mm.jpg"}, {"id": 59, "name": "Bahco Side Cutter 160mm", "brand": "Bahco", "cat": "hand", "sub": "pliers", "price": 299, "orig": null, "rating": 4.7, "rev": 98, "icon": "🔧", "trade": "electrical", "desc": "Diagonal cutters for wire and cable.", "badge": null, "image": "images/products/bahco-side-cutter-160mm.jpg"}, {"id": 60, "name": "Stanley Pliers Set 3pc", "brand": "Stanley", "cat": "hand", "sub": "pliers", "price": 349, "orig": null, "rating": 4.5, "rev": 210, "icon": "🔧", "trade": "general", "desc": "Combination, long-nose and cutting pliers.", "badge": null, "image": "images/products/stanley-pliers-set-3pc.jpg"}, {"id": 61, "name": "Gedore Water Pump Pliers 250mm", "brand": "Gedore", "cat": "hand", "sub": "pliers", "price": 449, "orig": null, "rating": 4.7, "rev": 54, "icon": "🔧", "trade": "plumbing", "desc": "Adjustable slip-joint for pipes and nuts.", "badge": null, "image": "images/products/gedore-water-pump-pliers-250mm.jpg"}, {"id": 62, "name": "Tork Craft Long Nose Pliers", "brand": "Tork Craft", "cat": "hand", "sub": "pliers", "price": 129, "orig": null, "rating": 4.3, "rev": 176, "icon": "🔧", "trade": "general", "desc": "Fine long-nose pliers for detailed work.", "badge": null, "image": "images/products/tork-craft-long-nose-pliers.jpg"}, {"id": 63, "name": "Knipex Cobra Water Pump Pliers", "brand": "Knipex", "cat": "hand", "sub": "pliers", "price": 599, "orig": null, "rating": 4.9, "rev": 76, "icon": "🔧", "trade": "plumbing", "desc": "Self-locking push-button adjustment.", "badge": null, "image": "images/products/knipex-cobra-water-pump-pliers.jpg"}, {"id": 64, "name": "Stanley FatMax Claw Hammer 450g", "brand": "Stanley", "cat": "hand", "sub": "hammers", "price": 249, "orig": null, "rating": 4.7, "rev": 288, "icon": "🔨", "trade": "building", "desc": "Anti-vibe handle and forged steel head.", "badge": "hot", "image": "images/products/stanley-fatmax-claw-hammer-450g.jpg"}, {"id": 65, "name": "Bahco Ball Pein Hammer 500g", "brand": "Bahco", "cat": "hand", "sub": "hammers", "price": 299, "orig": null, "rating": 4.6, "rev": 121, "icon": "🔨", "trade": "metalwork", "desc": "Ball pein for metalwork and riveting.", "badge": null, "image": "images/products/bahco-ball-pein-hammer-500g.jpg"}, {"id": 66, "name": "Tork Craft Club Hammer 1kg", "brand": "Tork Craft", "cat": "hand", "sub": "hammers", "price": 149, "orig": null, "rating": 4.4, "rev": 176, "icon": "🔨", "trade": "building", "desc": "Lump hammer for chisels and demolition.", "badge": null, "image": "images/products/tork-craft-club-hammer-1kg.jpg"}, {"id": 67, "name": "Estwing Rip Claw Hammer 20oz", "brand": "Estwing", "cat": "hand", "sub": "hammers", "price": 899, "orig": null, "rating": 4.9, "rev": 54, "icon": "🔨", "trade": "building", "desc": "One-piece forged steel, shock-reduction grip.", "badge": null, "image": "images/products/estwing-rip-claw-hammer-20oz.jpg"}, {"id": 68, "name": "Bahco Wood Chisel Set 4pc", "brand": "Bahco", "cat": "hand", "sub": "hammers", "price": 399, "orig": null, "rating": 4.7, "rev": 88, "icon": "🔨", "trade": "woodwork", "desc": "Bevel-edge chisels with strike caps.", "badge": null, "image": "images/products/bahco-wood-chisel-set-4pc.jpg"}, {"id": 69, "name": "Stanley PowerLock Tape Measure 5m", "brand": "Stanley", "cat": "hand", "sub": "measuring", "price": 129, "orig": null, "rating": 4.7, "rev": 512, "icon": "📏", "trade": "general", "desc": "Classic tape with Mylar-coated blade.", "badge": "hot", "image": "images/products/stanley-powerlock-tape-measure-5m.jpg"}, {"id": 70, "name": "Bosch GLM 40 Laser Measure", "brand": "Bosch", "cat": "hand", "sub": "measuring", "price": 999, "orig": null, "rating": 4.8, "rev": 143, "icon": "📏", "trade": "building", "desc": "Measures up to 40m at the push of a button.", "badge": null, "image": "images/products/bosch-glm-40-laser-measure.jpg"}, {"id": 71, "name": "Stanley Spirit Level 600mm", "brand": "Stanley", "cat": "hand", "sub": "measuring", "price": 199, "orig": null, "rating": 4.6, "rev": 210, "icon": "📏", "trade": "building", "desc": "Three vials for level and plumb checks.", "badge": null, "image": "images/products/stanley-spirit-level-600mm.jpg"}, {"id": 72, "name": "Tork Craft Digital Vernier Caliper 150mm", "brand": "Tork Craft", "cat": "hand", "sub": "measuring", "price": 299, "orig": null, "rating": 4.5, "rev": 121, "icon": "📏", "trade": "metalwork", "desc": "0.01mm resolution with LCD readout.", "badge": null, "image": "images/products/tork-craft-digital-vernier-caliper-150mm.jpg"}, {"id": 73, "name": "Bosch GLL 2-15 Cross-Line Laser", "brand": "Bosch", "cat": "hand", "sub": "measuring", "price": 1799, "orig": null, "rating": 4.8, "rev": 76, "icon": "📏", "trade": "building", "desc": "Self-levelling horizontal and vertical lines.", "badge": null, "image": "images/products/bosch-gll-2-15-cross-line-laser.jpg"}, {"id": 74, "name": "Stanley Chalk Line Reel", "brand": "Stanley", "cat": "hand", "sub": "measuring", "price": 99, "orig": null, "rating": 4.4, "rev": 98, "icon": "📏", "trade": "general", "desc": "Fast-fill chalk line for straight marking.", "badge": null, "image": "images/products/stanley-chalk-line-reel.jpg"}, {"id": 75, "name": "Bahco Handsaw 550mm", "brand": "Bahco", "cat": "hand", "sub": "handsaws", "price": 249, "orig": null, "rating": 4.7, "rev": 132, "icon": "🪚", "trade": "woodwork", "desc": "Hardpoint teeth for fast, clean cuts in timber.", "badge": null, "image": "images/products/bahco-handsaw-550mm.jpg"}, {"id": 76, "name": "Stanley Hacksaw 300mm", "brand": "Stanley", "cat": "hand", "sub": "handsaws", "price": 179, "orig": null, "rating": 4.5, "rev": 176, "icon": "🪚", "trade": "metalwork", "desc": "High-tension frame for accurate metal cutting.", "badge": null, "image": "images/products/stanley-hacksaw-300mm.jpg"}, {"id": 77, "name": "Irwin Jack Hardpoint Saw", "brand": "Irwin", "cat": "hand", "sub": "handsaws", "price": 199, "orig": null, "rating": 4.6, "rev": 98, "icon": "🪚", "trade": "woodwork", "desc": "Triple-ground teeth stay sharp longer.", "badge": null, "image": "images/products/irwin-jack-hardpoint-saw.jpg"}, {"id": 78, "name": "Tork Craft Tenon Saw", "brand": "Tork Craft", "cat": "hand", "sub": "handsaws", "price": 149, "orig": null, "rating": 4.3, "rev": 76, "icon": "🪚", "trade": "woodwork", "desc": "Fine-tooth back saw for joinery.", "badge": null, "image": "images/products/tork-craft-tenon-saw.jpg"}, {"id": 79, "name": "Bahco Bow Saw 610mm", "brand": "Bahco", "cat": "hand", "sub": "handsaws", "price": 299, "orig": null, "rating": 4.6, "rev": 54, "icon": "🪚", "trade": "building", "desc": "Tensioned bow saw for green wood and branches.", "badge": null, "image": "images/products/bahco-bow-saw-610mm.jpg"}, {"id": 80, "name": "Bosch HSS Drill Bit Set 19pc", "brand": "Bosch", "cat": "consumables", "sub": "drillbits", "price": 349, "orig": null, "rating": 4.7, "rev": 320, "icon": "🌀", "trade": "metalwork", "desc": "Ground HSS bits for metal, 1-10mm.", "badge": "hot", "image": "images/products/bosch-hss-drill-bit-set-19pc.jpg"}, {"id": 81, "name": "Makita Masonry Drill Bit Set 5pc", "brand": "Makita", "cat": "consumables", "sub": "drillbits", "price": 199, "orig": null, "rating": 4.6, "rev": 210, "icon": "🌀", "trade": "building", "desc": "Carbide-tipped bits for brick and concrete.", "badge": null, "image": "images/products/makita-masonry-drill-bit-set-5pc.jpg"}, {"id": 82, "name": "DeWalt Titanium Drill Bit Set 14pc", "brand": "DeWalt", "cat": "consumables", "sub": "drillbits", "price": 299, "orig": null, "rating": 4.7, "rev": 143, "icon": "🌀", "trade": "general", "desc": "Titanium coating for longer bit life.", "badge": null, "image": "images/products/dewalt-titanium-drill-bit-set-14pc.jpg"}, {"id": 83, "name": "Tork Craft Wood Auger Bit Set", "brand": "Tork Craft", "cat": "consumables", "sub": "drillbits", "price": 249, "orig": null, "rating": 4.4, "rev": 88, "icon": "🌀", "trade": "woodwork", "desc": "Auger bits for clean deep holes in timber.", "badge": null, "image": "images/products/tork-craft-wood-auger-bit-set.jpg"}, {"id": 84, "name": "Bosch SDS-Plus Drill Bit Set 7pc", "brand": "Bosch", "cat": "consumables", "sub": "drillbits", "price": 449, "orig": null, "rating": 4.8, "rev": 121, "icon": "🌀", "trade": "building", "desc": "SDS-Plus shank bits for rotary hammers.", "badge": null, "image": "images/products/bosch-sds-plus-drill-bit-set-7pc.jpg"}, {"id": 85, "name": "Irwin Spade Bit Set 6pc", "brand": "Irwin", "cat": "consumables", "sub": "drillbits", "price": 199, "orig": null, "rating": 4.5, "rev": 76, "icon": "🌀", "trade": "woodwork", "desc": "Flat spade bits for fast rough boring.", "badge": null, "image": "images/products/irwin-spade-bit-set-6pc.jpg"}, {"id": 86, "name": "Makita Hole Saw Kit 11pc", "brand": "Makita", "cat": "consumables", "sub": "drillbits", "price": 599, "orig": null, "rating": 4.6, "rev": 54, "icon": "🌀", "trade": "general", "desc": "Bi-metal hole saws with arbor and pilot.", "badge": null, "image": "images/products/makita-hole-saw-kit-11pc.jpg"}, {"id": 87, "name": "Tork Craft Countersink Bit Set", "brand": "Tork Craft", "cat": "consumables", "sub": "drillbits", "price": 149, "orig": null, "rating": 4.3, "rev": 98, "icon": "🌀", "trade": "woodwork", "desc": "Countersinks for flush screw heads.", "badge": null, "image": "images/products/tork-craft-countersink-bit-set.jpg"}, {"id": 88, "name": "Bosch Circular Saw Blade 190mm 40T", "brand": "Bosch", "cat": "consumables", "sub": "blades", "price": 249, "orig": null, "rating": 4.7, "rev": 176, "icon": "🪚", "trade": "woodwork", "desc": "40-tooth TCT blade for clean cross cuts.", "badge": "hot", "image": "images/products/bosch-circular-saw-blade-190mm-40t.jpg"}, {"id": 89, "name": "Makita Circular Saw Blade 185mm 60T", "brand": "Makita", "cat": "consumables", "sub": "blades", "price": 349, "orig": null, "rating": 4.8, "rev": 121, "icon": "🪚", "trade": "woodwork", "desc": "Fine-finish 60-tooth blade for laminates.", "badge": null, "image": "images/products/makita-circular-saw-blade-185mm-60t.jpg"}, {"id": 90, "name": "DeWalt Jigsaw Blade Set 10pc", "brand": "DeWalt", "cat": "consumables", "sub": "blades", "price": 199, "orig": null, "rating": 4.6, "rev": 210, "icon": "🪚", "trade": "general", "desc": "Assorted wood and metal jigsaw blades.", "badge": null, "image": "images/products/dewalt-jigsaw-blade-set-10pc.jpg"}, {"id": 91, "name": "Bosch Reciprocating Saw Blade Set 5pc", "brand": "Bosch", "cat": "consumables", "sub": "blades", "price": 179, "orig": null, "rating": 4.5, "rev": 143, "icon": "🪚", "trade": "building", "desc": "Mixed demolition blades for wood and metal.", "badge": null, "image": "images/products/bosch-reciprocating-saw-blade-set-5pc.jpg"}, {"id": 92, "name": "Tork Craft TCT Blade 254mm 60T", "brand": "Tork Craft", "cat": "consumables", "sub": "blades", "price": 299, "orig": null, "rating": 4.4, "rev": 88, "icon": "🪚", "trade": "woodwork", "desc": "254mm blade for table and mitre saws.", "badge": null, "image": "images/products/tork-craft-tct-blade-254mm-60t.jpg"}, {"id": 93, "name": "Bosch Jigsaw Blades Wood T144D 5pc", "brand": "Bosch", "cat": "consumables", "sub": "blades", "price": 129, "orig": null, "rating": 4.7, "rev": 98, "icon": "🪚", "trade": "woodwork", "desc": "Fast-cut wood blades, clean underside optional.", "badge": null, "image": "images/products/bosch-jigsaw-blades-wood-t144d-5pc.jpg"}, {"id": 94, "name": "Irwin Utility Knife Blades 10pc", "brand": "Irwin", "cat": "consumables", "sub": "blades", "price": 79, "orig": null, "rating": 4.6, "rev": 176, "icon": "🪚", "trade": "general", "desc": "Bi-metal snap-in trimming blades.", "badge": null, "image": "images/products/irwin-utility-knife-blades-10pc.jpg"}, {"id": 95, "name": "Makita Multi-Tool Blade Set 3pc", "brand": "Makita", "cat": "consumables", "sub": "blades", "price": 249, "orig": null, "rating": 4.5, "rev": 54, "icon": "🪚", "trade": "general", "desc": "Plunge-cut blades for oscillating tools.", "badge": null, "image": "images/products/makita-multi-tool-blade-set-3pc.jpg"}, {"id": 96, "name": "Tork Craft Cutting Disc 115mm 10pk", "brand": "Tork Craft", "cat": "consumables", "sub": "discs", "price": 149, "orig": null, "rating": 4.6, "rev": 320, "icon": "⚙️", "trade": "metalwork", "desc": "Thin 1mm discs for fast steel cutting.", "badge": "hot", "image": "images/products/tork-craft-cutting-disc-115mm-10pk.jpg"}, {"id": 97, "name": "Bosch Grinding Disc 115mm 5pk", "brand": "Bosch", "cat": "consumables", "sub": "discs", "price": 199, "orig": null, "rating": 4.7, "rev": 210, "icon": "⚙️", "trade": "metalwork", "desc": "Depressed-centre discs for weld dressing.", "badge": null, "image": "images/products/bosch-grinding-disc-115mm-5pk.jpg"}, {"id": 98, "name": "Makita Diamond Cutting Disc 115mm", "brand": "Makita", "cat": "consumables", "sub": "discs", "price": 249, "orig": null, "rating": 4.8, "rev": 143, "icon": "⚙️", "trade": "building", "desc": "Segmented diamond disc for tile and masonry.", "badge": null, "image": "images/products/makita-diamond-cutting-disc-115mm.jpg"}, {"id": 99, "name": "Pferd Flap Disc 115mm 40 Grit", "brand": "Pferd", "cat": "consumables", "sub": "discs", "price": 89, "orig": null, "rating": 4.7, "rev": 121, "icon": "⚙️", "trade": "metalwork", "desc": "Zirconia flap disc for grinding and blending.", "badge": null, "image": "images/products/pferd-flap-disc-115mm-40-grit.jpg"}, {"id": 100, "name": "DeWalt Diamond Blade 230mm", "brand": "DeWalt", "cat": "consumables", "sub": "discs", "price": 399, "orig": null, "rating": 4.6, "rev": 88, "icon": "⚙️", "trade": "building", "desc": "230mm continuous rim for clean tile cuts.", "badge": null, "image": "images/products/dewalt-diamond-blade-230mm.jpg"}, {"id": 101, "name": "Tork Craft Cutting Disc 230mm 10pk", "brand": "Tork Craft", "cat": "consumables", "sub": "discs", "price": 299, "orig": null, "rating": 4.5, "rev": 176, "icon": "⚙️", "trade": "metalwork", "desc": "Large discs for angle grinders and cut-off saws.", "badge": null, "image": "images/products/tork-craft-cutting-disc-230mm-10pk.jpg"}, {"id": 102, "name": "Bosch Diamond Cup Wheel 115mm", "brand": "Bosch", "cat": "consumables", "sub": "discs", "price": 449, "orig": null, "rating": 4.7, "rev": 54, "icon": "⚙️", "trade": "building", "desc": "Cup wheel for grinding concrete and screed.", "badge": null, "image": "images/products/bosch-diamond-cup-wheel-115mm.jpg"}, {"id": 103, "name": "Klingspor Flap Disc 125mm 60 Grit", "brand": "Klingspor", "cat": "consumables", "sub": "discs", "price": 99, "orig": null, "rating": 4.8, "rev": 76, "icon": "⚙️", "trade": "metalwork", "desc": "Fine flap disc for finishing passes.", "badge": null, "image": "images/products/klingspor-flap-disc-125mm-60-grit.jpg"}, {"id": 104, "name": "3M Sandpaper Assorted Pack 10 sheets", "brand": "3M", "cat": "consumables", "sub": "abrasives", "price": 99, "orig": null, "rating": 4.6, "rev": 288, "icon": "🧻", "trade": "woodwork", "desc": "Mixed grit sheets from coarse to fine.", "badge": "hot", "image": "images/products/3m-sandpaper-assorted-pack-10-sheets.jpg"}, {"id": 105, "name": "Bosch Sanding Discs 125mm 120 Grit 10pk", "brand": "Bosch", "cat": "consumables", "sub": "abrasives", "price": 149, "orig": null, "rating": 4.7, "rev": 176, "icon": "🧻", "trade": "woodwork", "desc": "Hook-and-loop discs for orbital sanders.", "badge": null, "image": "images/products/bosch-sanding-discs-125mm-120-grit-10pk.jpg"}, {"id": 106, "name": "Tork Craft Sanding Belt 100x610mm 5pk", "brand": "Tork Craft", "cat": "consumables", "sub": "abrasives", "price": 129, "orig": null, "rating": 4.4, "rev": 98, "icon": "🧻", "trade": "woodwork", "desc": "Belts for 100mm belt sanders.", "badge": null, "image": "images/products/tork-craft-sanding-belt-100x610mm-5pk.jpg"}, {"id": 107, "name": "3M Wet & Dry Sandpaper 400 Grit 5pk", "brand": "3M", "cat": "consumables", "sub": "abrasives", "price": 79, "orig": null, "rating": 4.6, "rev": 143, "icon": "🧻", "trade": "automotive", "desc": "Wet-or-dry sheets for paint prep and finishing.", "badge": null, "image": "images/products/3m-wet-dry-sandpaper-400-grit-5pk.jpg"}, {"id": 108, "name": "Bosch Orbital Sander Sheets Velcro 10pk", "brand": "Bosch", "cat": "consumables", "sub": "abrasives", "price": 119, "orig": null, "rating": 4.5, "rev": 121, "icon": "🧻", "trade": "woodwork", "desc": "Pre-punched sheets for dust extraction.", "badge": null, "image": "images/products/bosch-orbital-sander-sheets-velcro-10pk.jpg"}, {"id": 109, "name": "Norton Sanding Sponge Fine 3pk", "brand": "Norton", "cat": "consumables", "sub": "abrasives", "price": 69, "orig": null, "rating": 4.5, "rev": 76, "icon": "🧻", "trade": "painting", "desc": "Flexible sponges for contours and edges.", "badge": null, "image": "images/products/norton-sanding-sponge-fine-3pk.jpg"}, {"id": 110, "name": "3M Steel Wool Grade 000", "brand": "3M", "cat": "consumables", "sub": "abrasives", "price": 59, "orig": null, "rating": 4.4, "rev": 88, "icon": "🧻", "trade": "general", "desc": "Fine steel wool for polishing and stripping.", "badge": null, "image": "images/products/3m-steel-wool-grade-000.jpg"}, {"id": 111, "name": "Tork Craft Emery Cloth Roll", "brand": "Tork Craft", "cat": "consumables", "sub": "abrasives", "price": 99, "orig": null, "rating": 4.3, "rev": 54, "icon": "🧻", "trade": "metalwork", "desc": "Cloth-backed abrasive roll for metal.", "badge": null, "image": "images/products/tork-craft-emery-cloth-roll.jpg"}, {"id": 112, "name": "Sika Sikaflex-11FC Adhesive Sealant", "brand": "Sika", "cat": "consumables", "sub": "adhesives", "price": 149, "orig": null, "rating": 4.8, "rev": 176, "icon": "🧴", "trade": "building", "desc": "Flexible polyurethane bonds and seals in one.", "badge": "hot", "image": "images/products/sika-sikaflex-11fc-adhesive-sealant.jpg"}, {"id": 113, "name": "Pratley Quickset Clear Epoxy", "brand": "Pratley", "cat": "consumables", "sub": "adhesives", "price": 89, "orig": null, "rating": 4.9, "rev": 320, "icon": "🧴", "trade": "general", "desc": "The proudly SA two-part epoxy that sets in minutes.", "badge": null, "image": "images/products/pratley-quickset-clear-epoxy.jpg"}, {"id": 114, "name": "Alcolin Cold Glue 500ml", "brand": "Alcolin", "cat": "consumables", "sub": "adhesives", "price": 59, "orig": null, "rating": 4.6, "rev": 210, "icon": "🧴", "trade": "woodwork", "desc": "Interior PVA wood glue for strong joints.", "badge": null, "image": "images/products/alcolin-cold-glue-500ml.jpg"}, {"id": 115, "name": "Q-Bond Adhesive Kit", "brand": "Q-Bond", "cat": "consumables", "sub": "adhesives", "price": 199, "orig": null, "rating": 4.5, "rev": 143, "icon": "🧴", "trade": "automotive", "desc": "Adhesive plus filler powder for plastic repairs.", "badge": null, "image": "images/products/q-bond-adhesive-kit.jpg"}, {"id": 116, "name": "Sika Silicone Sealant Clear", "brand": "Sika", "cat": "consumables", "sub": "adhesives", "price": 79, "orig": null, "rating": 4.6, "rev": 121, "icon": "🧴", "trade": "plumbing", "desc": "Waterproof silicone for baths and basins.", "badge": null, "image": "images/products/sika-silicone-sealant-clear.jpg"}, {"id": 117, "name": "Alcolin Contact Adhesive 500ml", "brand": "Alcolin", "cat": "consumables", "sub": "adhesives", "price": 99, "orig": null, "rating": 4.5, "rev": 98, "icon": "🧴", "trade": "general", "desc": "High-strength contact bond for laminates.", "badge": null, "image": "images/products/alcolin-contact-adhesive-500ml.jpg"}, {"id": 118, "name": "Pratley Putty Standard", "brand": "Pratley", "cat": "consumables", "sub": "adhesives", "price": 69, "orig": null, "rating": 4.8, "rev": 176, "icon": "🧴", "trade": "plumbing", "desc": "Mouldable epoxy putty that sets underwater.", "badge": null, "image": "images/products/pratley-putty-standard.jpg"}, {"id": 119, "name": "Den Braven Acrylic Sealant", "brand": "Den Braven", "cat": "consumables", "sub": "adhesives", "price": 49, "orig": null, "rating": 4.3, "rev": 88, "icon": "🧴", "trade": "building", "desc": "Paintable gap filler for cracks and joints.", "badge": null, "image": "images/products/den-braven-acrylic-sealant.jpg"}, {"id": 120, "name": "Bostik Super Glue Gel 3pk", "brand": "Bostik", "cat": "consumables", "sub": "adhesives", "price": 45, "orig": null, "rating": 4.5, "rev": 132, "icon": "🧴", "trade": "general", "desc": "No-drip cyanoacrylate gel for quick fixes.", "badge": null, "image": "images/products/bostik-super-glue-gel-3pk.jpg"}, {"id": 121, "name": "Chipboard Screws 4x40mm 200pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "screws", "price": 89, "orig": null, "rating": 4.6, "rev": 210, "icon": "🔩", "trade": "woodwork", "desc": "Yellow-zinc screws for chipboard and MDF.", "badge": "hot", "image": "images/products/chipboard-screws-4x40mm-200pk.jpg"}, {"id": 122, "name": "Drywall Screws 3.5x35mm 500pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "screws", "price": 129, "orig": null, "rating": 4.5, "rev": 176, "icon": "🔩", "trade": "building", "desc": "Bugle-head screws for plasterboard.", "badge": null, "image": "images/products/drywall-screws-3-5x35mm-500pk.jpg"}, {"id": 123, "name": "Decking Screws 5x50mm Stainless 100pk", "brand": "Spax", "cat": "fasteners", "sub": "screws", "price": 199, "orig": null, "rating": 4.7, "rev": 98, "icon": "🔩", "trade": "woodwork", "desc": "Corrosion-resistant screws for outdoor decks.", "badge": null, "image": "images/products/decking-screws-5x50mm-stainless-100pk.jpg"}, {"id": 124, "name": "Self-Tapping Screws Assorted 300pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "screws", "price": 149, "orig": null, "rating": 4.4, "rev": 143, "icon": "🔩", "trade": "general", "desc": "Mixed sizes for sheet metal and plastic.", "badge": null, "image": "images/products/self-tapping-screws-assorted-300pk.jpg"}, {"id": 125, "name": "Wood Screws Brass Assorted Box", "brand": "Tork Craft", "cat": "fasteners", "sub": "screws", "price": 99, "orig": null, "rating": 4.3, "rev": 76, "icon": "🔩", "trade": "woodwork", "desc": "Slotted brass screws for fine joinery.", "badge": null, "image": "images/products/wood-screws-brass-assorted-box.jpg"}, {"id": 126, "name": "Roofing Screws Hex 65mm 100pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "screws", "price": 179, "orig": null, "rating": 4.5, "rev": 54, "icon": "🔩", "trade": "building", "desc": "Hex-head roofing screws with sealing washers.", "badge": null, "image": "images/products/roofing-screws-hex-65mm-100pk.jpg"}, {"id": 127, "name": "Hex Bolts & Nuts M8 Assorted 100pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "bolts", "price": 149, "orig": null, "rating": 4.5, "rev": 121, "icon": "🔩", "trade": "metalwork", "desc": "Zinc-plated bolts with matching nuts.", "badge": null, "image": "images/products/hex-bolts-nuts-m8-assorted-100pk.jpg"}, {"id": 128, "name": "Coach Bolts M10x100 Galvanised 25pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "bolts", "price": 129, "orig": null, "rating": 4.4, "rev": 88, "icon": "🔩", "trade": "building", "desc": "Cup-square bolts for timber framing.", "badge": null, "image": "images/products/coach-bolts-m10x100-galvanised-25pk.jpg"}, {"id": 129, "name": "Nyloc Nuts M6 100pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "bolts", "price": 79, "orig": null, "rating": 4.3, "rev": 76, "icon": "🔩", "trade": "general", "desc": "Nylon-insert lock nuts resist vibration.", "badge": null, "image": "images/products/nyloc-nuts-m6-100pk.jpg"}, {"id": 130, "name": "Washers Assorted Box", "brand": "Tork Craft", "cat": "fasteners", "sub": "bolts", "price": 99, "orig": null, "rating": 4.5, "rev": 98, "icon": "🔩", "trade": "general", "desc": "Flat and spring washers in common sizes.", "badge": null, "image": "images/products/washers-assorted-box.jpg"}, {"id": 131, "name": "Threaded Rod M8 1m 2pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "bolts", "price": 89, "orig": null, "rating": 4.4, "rev": 54, "icon": "🔩", "trade": "building", "desc": "Galvanised studding for hangers and brackets.", "badge": null, "image": "images/products/threaded-rod-m8-1m-2pk.jpg"}, {"id": 132, "name": "Wall Plugs Assorted 200pk", "brand": "Fischer", "cat": "fasteners", "sub": "anchors", "price": 79, "orig": null, "rating": 4.6, "rev": 210, "icon": "🔩", "trade": "building", "desc": "Universal plugs for brick, block and drywall.", "badge": "hot", "image": "images/products/wall-plugs-assorted-200pk.jpg"}, {"id": 133, "name": "Sleeve Anchors M8x75 25pk", "brand": "Fischer", "cat": "fasteners", "sub": "anchors", "price": 149, "orig": null, "rating": 4.7, "rev": 98, "icon": "🔩", "trade": "building", "desc": "Expansion anchors for heavy fixings in concrete.", "badge": null, "image": "images/products/sleeve-anchors-m8x75-25pk.jpg"}, {"id": 134, "name": "Nylon Anchors 8mm 100pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "anchors", "price": 69, "orig": null, "rating": 4.4, "rev": 143, "icon": "🔩", "trade": "general", "desc": "Everyday plugs for screws into masonry.", "badge": null, "image": "images/products/nylon-anchors-8mm-100pk.jpg"}, {"id": 135, "name": "Fischer Chemical Anchor Resin 300ml", "brand": "Fischer", "cat": "fasteners", "sub": "anchors", "price": 199, "orig": null, "rating": 4.8, "rev": 54, "icon": "🔩", "trade": "building", "desc": "Injection resin for high-load fixings.", "badge": null, "image": "images/products/fischer-chemical-anchor-resin-300ml.jpg"}, {"id": 136, "name": "Toggle Bolts M5 20pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "anchors", "price": 89, "orig": null, "rating": 4.3, "rev": 76, "icon": "🔩", "trade": "general", "desc": "Spring toggles for hollow walls and ceilings.", "badge": null, "image": "images/products/toggle-bolts-m5-20pk.jpg"}, {"id": 137, "name": "Wire Nails 75mm 1kg", "brand": "Tork Craft", "cat": "fasteners", "sub": "nails", "price": 59, "orig": null, "rating": 4.5, "rev": 176, "icon": "📌", "trade": "building", "desc": "Bright round-wire nails for general framing.", "badge": null, "image": "images/products/wire-nails-75mm-1kg.jpg"}, {"id": 138, "name": "Panel Pins 25mm Box", "brand": "Tork Craft", "cat": "fasteners", "sub": "nails", "price": 39, "orig": null, "rating": 4.4, "rev": 98, "icon": "📌", "trade": "woodwork", "desc": "Fine pins for mouldings and trim.", "badge": null, "image": "images/products/panel-pins-25mm-box.jpg"}, {"id": 139, "name": "Clout Nails Galvanised 40mm 1kg", "brand": "Tork Craft", "cat": "fasteners", "sub": "nails", "price": 69, "orig": null, "rating": 4.3, "rev": 54, "icon": "📌", "trade": "building", "desc": "Large-head nails for felt and sheeting.", "badge": null, "image": "images/products/clout-nails-galvanised-40mm-1kg.jpg"}, {"id": 140, "name": "Brad Nails 18G 32mm 5000pk", "brand": "Tork Craft", "cat": "fasteners", "sub": "nails", "price": 129, "orig": null, "rating": 4.6, "rev": 88, "icon": "📌", "trade": "woodwork", "desc": "Collated brads for pneumatic nailers.", "badge": null, "image": "images/products/brad-nails-18g-32mm-5000pk.jpg"}, {"id": 141, "name": "Pioneer Safety Glasses Clear", "brand": "Pioneer", "cat": "safety", "sub": "eyewear", "price": 39, "orig": null, "rating": 4.5, "rev": 320, "icon": "🥽", "trade": "general", "desc": "Lightweight wrap-around lens with UV protection.", "badge": "hot", "image": "images/products/pioneer-safety-glasses-clear.jpg"}, {"id": 142, "name": "Dromex Safety Goggles Anti-Fog", "brand": "Dromex", "cat": "safety", "sub": "eyewear", "price": 79, "orig": null, "rating": 4.6, "rev": 143, "icon": "🥽", "trade": "building", "desc": "Sealed goggles for dust and splash protection.", "badge": null, "image": "images/products/dromex-safety-goggles-anti-fog.jpg"}, {"id": 143, "name": "3M Safety Glasses Tinted", "brand": "3M", "cat": "safety", "sub": "eyewear", "price": 99, "orig": null, "rating": 4.7, "rev": 98, "icon": "🥽", "trade": "general", "desc": "Scratch-resistant tinted lens for outdoor work.", "badge": null, "image": "images/products/3m-safety-glasses-tinted.jpg"}, {"id": 144, "name": "Pioneer Face Shield", "brand": "Pioneer", "cat": "safety", "sub": "eyewear", "price": 149, "orig": null, "rating": 4.5, "rev": 54, "icon": "🥽", "trade": "metalwork", "desc": "Full-face visor for grinding and cutting.", "badge": null, "image": "images/products/pioneer-face-shield.jpg"}, {"id": 145, "name": "Pioneer Nitrile Coated Gloves 12pk", "brand": "Pioneer", "cat": "safety", "sub": "gloves", "price": 129, "orig": null, "rating": 4.6, "rev": 210, "icon": "🧤", "trade": "general", "desc": "Breathable liner with grippy nitrile palm.", "badge": "hot", "image": "images/products/pioneer-nitrile-coated-gloves-12pk.jpg"}, {"id": 146, "name": "Dromex Cut-Resistant Gloves Level 5", "brand": "Dromex", "cat": "safety", "sub": "gloves", "price": 99, "orig": null, "rating": 4.7, "rev": 143, "icon": "🧤", "trade": "metalwork", "desc": "Cut Level 5 protection for sharp materials.", "badge": null, "image": "images/products/dromex-cut-resistant-gloves-level-5.jpg"}, {"id": 147, "name": "Jonsson Leather Rigger Gloves", "brand": "Jonsson", "cat": "safety", "sub": "gloves", "price": 79, "orig": null, "rating": 4.5, "rev": 176, "icon": "🧤", "trade": "building", "desc": "Tough split-leather gloves for handling.", "badge": null, "image": "images/products/jonsson-leather-rigger-gloves.jpg"}, {"id": 148, "name": "Dromex Disposable Nitrile Gloves 100pk", "brand": "Dromex", "cat": "safety", "sub": "gloves", "price": 149, "orig": null, "rating": 4.4, "rev": 98, "icon": "🧤", "trade": "automotive", "desc": "Powder-free gloves for greasy jobs.", "badge": null, "image": "images/products/dromex-disposable-nitrile-gloves-100pk.jpg"}, {"id": 149, "name": "Pioneer Chemical-Resistant Gloves", "brand": "Pioneer", "cat": "safety", "sub": "gloves", "price": 89, "orig": null, "rating": 4.5, "rev": 54, "icon": "🧤", "trade": "plumbing", "desc": "Long-cuff gloves for solvents and cleaners.", "badge": null, "image": "images/products/pioneer-chemical-resistant-gloves.jpg"}, {"id": 150, "name": "3M Dust Mask FFP2 10pk", "brand": "3M", "cat": "safety", "sub": "respiratory", "price": 199, "orig": null, "rating": 4.7, "rev": 176, "icon": "😷", "trade": "general", "desc": "Cup-style respirators for fine dust.", "badge": "hot", "image": "images/products/3m-dust-mask-ffp2-10pk.jpg"}, {"id": 151, "name": "Dromex Half-Face Respirator", "brand": "Dromex", "cat": "safety", "sub": "respiratory", "price": 249, "orig": null, "rating": 4.6, "rev": 98, "icon": "😷", "trade": "painting", "desc": "Reusable respirator, takes A1P2 cartridges.", "badge": null, "image": "images/products/dromex-half-face-respirator.jpg"}, {"id": 152, "name": "3M Respirator Cartridges A1P2 Pair", "brand": "3M", "cat": "safety", "sub": "respiratory", "price": 179, "orig": null, "rating": 4.7, "rev": 54, "icon": "😷", "trade": "painting", "desc": "Organic-vapour and particulate filters.", "badge": null, "image": "images/products/3m-respirator-cartridges-a1p2-pair.jpg"}, {"id": 153, "name": "Dromex Disposable Dust Masks 50pk", "brand": "Dromex", "cat": "safety", "sub": "respiratory", "price": 149, "orig": null, "rating": 4.4, "rev": 143, "icon": "😷", "trade": "building", "desc": "Everyday nuisance-dust masks in bulk.", "badge": null, "image": "images/products/dromex-disposable-dust-masks-50pk.jpg"}, {"id": 154, "name": "3M Ear Muffs", "brand": "3M", "cat": "safety", "sub": "hearing", "price": 199, "orig": null, "rating": 4.7, "rev": 143, "icon": "🎧", "trade": "general", "desc": "Over-ear defenders with adjustable band.", "badge": "hot", "image": "images/products/3m-ear-muffs.jpg"}, {"id": 155, "name": "Pioneer Ear Plugs Corded 10pk", "brand": "Pioneer", "cat": "safety", "sub": "hearing", "price": 49, "orig": null, "rating": 4.5, "rev": 176, "icon": "🎧", "trade": "general", "desc": "Reusable corded plugs, high noise reduction.", "badge": null, "image": "images/products/pioneer-ear-plugs-corded-10pk.jpg"}, {"id": 156, "name": "Dromex Electronic Ear Muffs", "brand": "Dromex", "cat": "safety", "sub": "hearing", "price": 599, "orig": null, "rating": 4.8, "rev": 43, "icon": "🎧", "trade": "general", "desc": "Blocks impact noise, lets speech through.", "badge": null, "image": "images/products/dromex-electronic-ear-muffs.jpg"}, {"id": 157, "name": "Jonsson Two-Tone Conti Suit", "brand": "Jonsson", "cat": "safety", "sub": "workwear", "price": 449, "orig": null, "rating": 4.7, "rev": 132, "icon": "🦺", "trade": "building", "desc": "Durable poly-cotton overalls for site work.", "badge": "hot", "image": "images/products/jonsson-two-tone-conti-suit.jpg"}, {"id": 158, "name": "Pioneer Hi-Vis Vest", "brand": "Pioneer", "cat": "safety", "sub": "workwear", "price": 79, "orig": null, "rating": 4.5, "rev": 210, "icon": "🦺", "trade": "general", "desc": "Reflective vest meeting SANS visibility specs.", "badge": null, "image": "images/products/pioneer-hi-vis-vest.jpg"}, {"id": 159, "name": "Bova Steel Toe Safety Boots", "brand": "Bova", "cat": "safety", "sub": "workwear", "price": 799, "orig": null, "rating": 4.8, "rev": 98, "icon": "🦺", "trade": "building", "desc": "Steel toe and midsole, proudly SA made.", "badge": null, "image": "images/products/bova-steel-toe-safety-boots.jpg"}, {"id": 160, "name": "Jonsson Work Trousers", "brand": "Jonsson", "cat": "safety", "sub": "workwear", "price": 299, "orig": null, "rating": 4.6, "rev": 76, "icon": "🦺", "trade": "general", "desc": "Reinforced knee and multi-pocket work pants.", "badge": null, "image": "images/products/jonsson-work-trousers.jpg"}, {"id": 161, "name": "Dromex Bump Cap", "brand": "Dromex", "cat": "safety", "sub": "workwear", "price": 149, "orig": null, "rating": 4.4, "rev": 54, "icon": "🦺", "trade": "general", "desc": "Lightweight head protection for low clearances.", "badge": null, "image": "images/products/dromex-bump-cap.jpg"}, {"id": 162, "name": "Stanley 19\" Tool Box", "brand": "Stanley", "cat": "storage", "sub": "toolboxes", "price": 249, "orig": null, "rating": 4.6, "rev": 210, "icon": "🧰", "trade": "general", "desc": "Metal-latch box with removable tote tray.", "badge": "hot", "image": "images/products/stanley-19-tool-box.jpg"}, {"id": 163, "name": "Bosch Cantilever Tool Box", "brand": "Bosch", "cat": "storage", "sub": "toolboxes", "price": 399, "orig": null, "rating": 4.7, "rev": 98, "icon": "🧰", "trade": "general", "desc": "Cantilever trays open to reveal every tool.", "badge": null, "image": "images/products/bosch-cantilever-tool-box.jpg"}, {"id": 164, "name": "Tork Craft 5-Tray Cantilever Box", "brand": "Tork Craft", "cat": "storage", "sub": "toolboxes", "price": 299, "orig": null, "rating": 4.4, "rev": 143, "icon": "🧰", "trade": "general", "desc": "Five trays of graduated storage.", "badge": null, "image": "images/products/tork-craft-5-tray-cantilever-box.jpg"}, {"id": 165, "name": "Stanley FatMax Cantilever Box", "brand": "Stanley", "cat": "storage", "sub": "toolboxes", "price": 449, "orig": null, "rating": 4.7, "rev": 76, "icon": "🧰", "trade": "general", "desc": "Heavy-duty box with metal latches.", "badge": null, "image": "images/products/stanley-fatmax-cantilever-box.jpg"}, {"id": 166, "name": "DeWalt TSTAK Tool Box", "brand": "DeWalt", "cat": "storage", "sub": "toolboxes", "price": 699, "orig": null, "rating": 4.8, "rev": 54, "icon": "🧰", "trade": "general", "desc": "Stackable, connectable modular storage.", "badge": null, "image": "images/products/dewalt-tstak-tool-box.jpg"}, {"id": 167, "name": "Ingco Plastic Tool Box 20\"", "brand": "Ingco", "cat": "storage", "sub": "toolboxes", "price": 149, "orig": null, "rating": 4.2, "rev": 121, "icon": "🧰", "trade": "general", "desc": "Budget box for the home toolkit.", "badge": null, "image": "images/products/ingco-plastic-tool-box-20.jpg"}, {"id": 168, "name": "Stanley FatMax Tool Bag 18\"", "brand": "Stanley", "cat": "storage", "sub": "bags", "price": 399, "orig": null, "rating": 4.7, "rev": 98, "icon": "🎒", "trade": "electrical", "desc": "Rigid base and multiple pockets for site work.", "badge": "hot", "image": "images/products/stanley-fatmax-tool-bag-18.jpg"}, {"id": 169, "name": "Tork Craft Tool Bag 16\"", "brand": "Tork Craft", "cat": "storage", "sub": "bags", "price": 199, "orig": null, "rating": 4.4, "rev": 143, "icon": "🎒", "trade": "general", "desc": "Open-top bag with wrap-around pockets.", "badge": null, "image": "images/products/tork-craft-tool-bag-16.jpg"}, {"id": 170, "name": "DeWalt Tool Backpack", "brand": "DeWalt", "cat": "storage", "sub": "bags", "price": 899, "orig": null, "rating": 4.8, "rev": 43, "icon": "🎒", "trade": "general", "desc": "Padded backpack with 40+ pockets.", "badge": null, "image": "images/products/dewalt-tool-backpack.jpg"}, {"id": 171, "name": "Jonsson Leather Tool Pouch", "brand": "Jonsson", "cat": "storage", "sub": "bags", "price": 149, "orig": null, "rating": 4.5, "rev": 76, "icon": "🎒", "trade": "building", "desc": "Belt pouch for nails and hand tools.", "badge": null, "image": "images/products/jonsson-leather-tool-pouch.jpg"}, {"id": 172, "name": "Black+Decker Workmate Folding Workbench", "brand": "Black+Decker", "cat": "storage", "sub": "benches", "price": 899, "orig": null, "rating": 4.7, "rev": 88, "icon": "🪑", "trade": "woodwork", "desc": "Portable bench with clamping work surface.", "badge": "hot", "image": "images/products/black-decker-workmate-folding-workbench.jpg"}, {"id": 173, "name": "Tork Craft Workbench with Vice", "brand": "Tork Craft", "cat": "storage", "sub": "benches", "price": 1499, "orig": null, "rating": 4.5, "rev": 54, "icon": "🪑", "trade": "woodwork", "desc": "Sturdy bench with a built-in engineer's vice.", "badge": null, "image": "images/products/tork-craft-workbench-with-vice.jpg"}, {"id": 174, "name": "Tork Craft Wall-Mounted Pegboard Kit", "brand": "Tork Craft", "cat": "storage", "sub": "benches", "price": 299, "orig": null, "rating": 4.4, "rev": 76, "icon": "🪑", "trade": "general", "desc": "Pegboard and hooks to organise the wall.", "badge": null, "image": "images/products/tork-craft-wall-mounted-pegboard-kit.jpg"}, {"id": 175, "name": "Trojan Steel Shelving Unit 5-Tier", "brand": "Trojan", "cat": "storage", "sub": "benches", "price": 799, "orig": null, "rating": 4.6, "rev": 121, "icon": "🪑", "trade": "general", "desc": "Boltless shelving for the garage or store.", "badge": null, "image": "images/products/trojan-steel-shelving-unit-5-tier.jpg"}];
+let products = FALLBACK_PRODUCTS.slice();
+const SUBCATS = {"power": [["drills", "Drills & Drivers"], ["saws", "Saws"], ["grinders", "Grinders"], ["sanders", "Sanders"], ["multitools", "Multi-Tools"], ["air", "Air & Compressors"]], "hand": [["screwdrivers", "Screwdrivers"], ["spanners", "Spanners & Sockets"], ["pliers", "Pliers & Cutters"], ["hammers", "Hammers & Chisels"], ["measuring", "Measuring & Marking"], ["handsaws", "Hand Saws"]], "consumables": [["drillbits", "Drill Bits"], ["blades", "Saw Blades"], ["discs", "Cutting & Grinding Discs"], ["abrasives", "Abrasives"], ["adhesives", "Adhesives & Sealants"]], "fasteners": [["screws", "Screws"], ["bolts", "Bolts & Nuts"], ["anchors", "Anchors & Plugs"], ["nails", "Nails"]], "safety": [["eyewear", "Eye Protection"], ["gloves", "Gloves"], ["respiratory", "Respiratory"], ["hearing", "Hearing"], ["workwear", "Workwear"]], "storage": [["toolboxes", "Tool Boxes"], ["bags", "Tool Bags"], ["benches", "Benches & Storage"]]};
+const KEYWORDS = {"drill": {"cat": "power", "subcat": "drills"}, "cordless drill": {"cat": "power", "subcat": "drills"}, "impact drill": {"cat": "power", "subcat": "drills"}, "driver": {"cat": "power", "subcat": "drills"}, "circular saw": {"cat": "power", "subcat": "saws"}, "jigsaw": {"cat": "power", "subcat": "saws"}, "mitre saw": {"cat": "power", "subcat": "saws"}, "saw": {"cat": "power", "subcat": "saws"}, "angle grinder": {"cat": "power", "subcat": "grinders"}, "grinder": {"cat": "power", "subcat": "grinders"}, "sander": {"cat": "power", "subcat": "sanders"}, "orbital sander": {"cat": "power", "subcat": "sanders"}, "multi-tool": {"cat": "power", "subcat": "multitools"}, "multitool": {"cat": "power", "subcat": "multitools"}, "compressor": {"cat": "power", "subcat": "air"}, "air compressor": {"cat": "power", "subcat": "air"}, "nailer": {"cat": "power", "subcat": "air"}, "screwdriver": {"cat": "hand", "subcat": "screwdrivers"}, "spanner": {"cat": "hand", "subcat": "spanners"}, "socket": {"cat": "hand", "subcat": "spanners"}, "wrench": {"cat": "hand", "subcat": "spanners"}, "torque wrench": {"cat": "hand", "subcat": "spanners"}, "pliers": {"cat": "hand", "subcat": "pliers"}, "side cutter": {"cat": "hand", "subcat": "pliers"}, "hammer": {"cat": "hand", "subcat": "hammers"}, "chisel": {"cat": "hand", "subcat": "hammers"}, "tape measure": {"cat": "hand", "subcat": "measuring"}, "tape": {"cat": "hand", "subcat": "measuring"}, "level": {"cat": "hand", "subcat": "measuring"}, "laser": {"cat": "hand", "subcat": "measuring"}, "caliper": {"cat": "hand", "subcat": "measuring"}, "hacksaw": {"cat": "hand", "subcat": "handsaws"}, "handsaw": {"cat": "hand", "subcat": "handsaws"}, "drill bit": {"cat": "consumables", "subcat": "drillbits"}, "drill bits": {"cat": "consumables", "subcat": "drillbits"}, "bits": {"cat": "consumables", "subcat": "drillbits"}, "hole saw": {"cat": "consumables", "subcat": "drillbits"}, "saw blade": {"cat": "consumables", "subcat": "blades"}, "blade": {"cat": "consumables", "subcat": "blades"}, "cutting disc": {"cat": "consumables", "subcat": "discs"}, "grinding disc": {"cat": "consumables", "subcat": "discs"}, "disc": {"cat": "consumables", "subcat": "discs"}, "flap disc": {"cat": "consumables", "subcat": "discs"}, "diamond blade": {"cat": "consumables", "subcat": "discs"}, "sandpaper": {"cat": "consumables", "subcat": "abrasives"}, "abrasive": {"cat": "consumables", "subcat": "abrasives"}, "sanding disc": {"cat": "consumables", "subcat": "abrasives"}, "glue": {"cat": "consumables", "subcat": "adhesives"}, "adhesive": {"cat": "consumables", "subcat": "adhesives"}, "sealant": {"cat": "consumables", "subcat": "adhesives"}, "silicone": {"cat": "consumables", "subcat": "adhesives"}, "epoxy": {"cat": "consumables", "subcat": "adhesives"}, "pratley": {"cat": "consumables", "subcat": "adhesives"}, "screws": {"cat": "fasteners", "subcat": "screws"}, "screw": {"cat": "fasteners", "subcat": "screws"}, "bolts": {"cat": "fasteners", "subcat": "bolts"}, "nuts": {"cat": "fasteners", "subcat": "bolts"}, "washers": {"cat": "fasteners", "subcat": "bolts"}, "wall plugs": {"cat": "fasteners", "subcat": "anchors"}, "plugs": {"cat": "fasteners", "subcat": "anchors"}, "anchor": {"cat": "fasteners", "subcat": "anchors"}, "anchors": {"cat": "fasteners", "subcat": "anchors"}, "nails": {"cat": "fasteners", "subcat": "nails"}, "nail": {"cat": "fasteners", "subcat": "nails"}, "safety glasses": {"cat": "safety", "subcat": "eyewear"}, "goggles": {"cat": "safety", "subcat": "eyewear"}, "face shield": {"cat": "safety", "subcat": "eyewear"}, "gloves": {"cat": "safety", "subcat": "gloves"}, "dust mask": {"cat": "safety", "subcat": "respiratory"}, "respirator": {"cat": "safety", "subcat": "respiratory"}, "mask": {"cat": "safety", "subcat": "respiratory"}, "ear muffs": {"cat": "safety", "subcat": "hearing"}, "ear plugs": {"cat": "safety", "subcat": "hearing"}, "conti suit": {"cat": "safety", "subcat": "workwear"}, "overalls": {"cat": "safety", "subcat": "workwear"}, "boots": {"cat": "safety", "subcat": "workwear"}, "workwear": {"cat": "safety", "subcat": "workwear"}, "hi-vis": {"cat": "safety", "subcat": "workwear"}, "tool box": {"cat": "storage", "subcat": "toolboxes"}, "toolbox": {"cat": "storage", "subcat": "toolboxes"}, "tool bag": {"cat": "storage", "subcat": "bags"}, "backpack": {"cat": "storage", "subcat": "bags"}, "workbench": {"cat": "storage", "subcat": "benches"}, "bench": {"cat": "storage", "subcat": "benches"}, "shelving": {"cat": "storage", "subcat": "benches"}, "pegboard": {"cat": "storage", "subcat": "benches"}, "makita": {"cat": "power", "subcat": null}, "bosch": {"cat": "power", "subcat": null}, "dewalt": {"cat": "power", "subcat": null}, "ryobi": {"cat": "power", "subcat": null}, "stanley": {"cat": "hand", "subcat": null}, "gedore": {"cat": "hand", "subcat": null}, "tork craft": {"cat": "consumables", "subcat": null}, "ingco": {"cat": "power", "subcat": null}, "power tools": {"cat": "power", "subcat": null}, "hand tools": {"cat": "hand", "subcat": null}, "consumables": {"cat": "consumables", "subcat": null}, "fasteners": {"cat": "fasteners", "subcat": null}, "safety": {"cat": "safety", "subcat": null}, "safety gear": {"cat": "safety", "subcat": null}, "storage": {"cat": "storage", "subcat": null}, "ppe": {"cat": "safety", "subcat": null}};
+const CATS = [
+  {v:"power",icon:"🔌",label:"Power Tools",blurb:"Drills, saws, grinders & more"},
+  {v:"hand",icon:"🔧",label:"Hand Tools",blurb:"Spanners, pliers, hammers"},
+  {v:"consumables",icon:"🪚",label:"Consumables",blurb:"Bits, blades, discs, abrasives"},
+  {v:"fasteners",icon:"🔩",label:"Fasteners",blurb:"Screws, bolts, anchors, nails"},
+  {v:"safety",icon:"🦺",label:"Safety Gear",blurb:"PPE & workwear"},
+  {v:"storage",icon:"🧰",label:"Storage",blurb:"Boxes, bags & benches"},
+];
+const TRADES = [
+  {v:"woodwork",icon:"🪵",label:"Woodwork"},
+  {v:"metalwork",icon:"⚙️",label:"Metalwork"},
+  {v:"automotive",icon:"🚗",label:"Automotive"},
+  {v:"electrical",icon:"⚡",label:"Electrical"},
+  {v:"plumbing",icon:"🚿",label:"Plumbing"},
+  {v:"building",icon:"🧱",label:"Building"},
+  {v:"painting",icon:"🎨",label:"Painting"},
+  {v:"general",icon:"🛠️",label:"General DIY"},
+];
+const REVIEWS = [
+  {name:"Sipho D.",loc:"Johannesburg",stars:5,text:"Ordered a Makita grinder and a box of cutting discs. Delivered in two days, genuine stock, cheaper than the big-box store."},
+  {name:"Werner K.",loc:"Pretoria",stars:5,text:"The trade filter is brilliant — I do panel-beating so I just tap Automotive and everything I need is right there."},
+  {name:"Naledi M.",loc:"Durban",stars:4,text:"Good range of consumables and the TradePoints add up fast. Would love more cordless options but very happy overall."},
+  {name:"Riaan B.",loc:"Cape Town",stars:5,text:"WhatsApp support sorted out my SDS bit question in minutes. This is how a tool shop should run."},
+];
+
+/* ===== state ===== */
+let cart = [];
+let activeShopCat = "all";
+let activeShopSubcat = null;
+let activeShopTrade = null;
+let activeShopSearch = null;
+var currentPage = "home";
+
+/* ===== util ===== */
+function money(n){ return "R" + Number(n).toLocaleString("en-ZA"); }
+function stars(r){ var full=Math.round(r); return "★★★★★".slice(0,full)+"☆☆☆☆☆".slice(0,5-full); }
+function catLabel(v){ var c=CATS.find(function(x){return x.v===v}); return c?c.label:v; }
+function tradeLabel(v){ var t=TRADES.find(function(x){return x.v===v}); return t?t.label:v; }
+
+/* ===== page nav ===== */
+function goPage(page){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  var el=document.getElementById("page-"+page);
+  if(el){ el.classList.add("active"); }
+  currentPage=page;
+  document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+  var tab=document.getElementById("tab-"+page);
+  if(tab) tab.classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
+  if(page==="shop") renderShop();
+  if(page==="trades") buildTradeGrid();
+  if(page==="account") renderAccount();
+}
+function goHome(){ goPage("home"); }
+function goShop(){ activeShopCat="all"; activeShopSubcat=null; activeShopTrade=null; activeShopSearch=null; goPage("shop"); }
+function setHomeCatNav(cat){ activeShopCat=cat; activeShopSubcat=null; activeShopTrade=null; activeShopSearch=null; goPage("shop"); }
+function setHomeTradeNav(trade){ activeShopCat="all"; activeShopSubcat=null; activeShopTrade=trade; activeShopSearch=null; goPage("shop"); }
+
+/* ===== slide menu ===== */
+function toggleMenu(){ document.getElementById("slideMenu").classList.contains("open")?closeMenu():openMenu(); }
+function openMenu(){ document.getElementById("slideMenu").classList.add("open"); document.getElementById("menuOverlay").classList.add("open"); document.getElementById("hamburger").classList.add("open"); }
+function closeMenu(){ document.getElementById("slideMenu").classList.remove("open"); document.getElementById("menuOverlay").classList.remove("open"); document.getElementById("hamburger").classList.remove("open"); }
+function menuCatToggle(cat){ var el=document.getElementById("mcat-"+cat); if(el) el.classList.toggle("open"); }
+function menuGoSubcat(cat,sub){ activeShopCat=cat; activeShopSubcat=sub; activeShopTrade=null; activeShopSearch=null; closeMenu(); goPage("shop"); }
+function buildMenuCats(){
+  var html="";
+  CATS.forEach(function(c){
+    var subs=(SUBCATS[c.v]||[]).map(function(s){ return '<a onclick="menuGoSubcat(\''+c.v+'\',\''+s[0]+'\')">'+s[1]+'</a>'; }).join("");
+    html+='<div class="slide-cat" id="mcat-'+c.v+'">'
+      +'<button class="slide-cat-trigger" onclick="menuCatToggle(\''+c.v+'\')"><span class="slide-cat-icon">'+c.icon+'</span>'+c.label+'<span class="slide-cat-arrow">▶</span></button>'
+      +'<div class="slide-sub"><a onclick="setHomeCatNav(\''+c.v+'\');closeMenu()">All '+c.label+'</a>'+subs+'</div></div>';
+  });
+  document.getElementById("menuCats").innerHTML=html;
+}
+
+/* ===== desktop nav ===== */
+function toggleDD(cat){
+  var dd=document.getElementById("dd-"+cat); if(!dd) return;
+  var was=dd.classList.contains("open");
+  document.querySelectorAll(".nav-dd").forEach(function(x){ x.classList.remove("open"); });
+  if(!was) dd.classList.add("open");
+}
+function navGoSubcat(cat,sub){ document.querySelectorAll(".nav-dd").forEach(function(x){x.classList.remove("open")}); activeShopCat=cat; activeShopSubcat=sub; activeShopTrade=null; activeShopSearch=null; goPage("shop"); }
+function buildNavLinks(){
+  var html="";
+  CATS.forEach(function(c){
+    var cols="";
+    var subs=SUBCATS[c.v]||[];
+    subs.forEach(function(s){ cols+='<a onclick="navGoSubcat(\''+c.v+'\',\''+s[0]+'\')">'+s[1]+'</a>'; });
+    html+='<div class="nav-dd" id="dd-'+c.v+'">'
+      +'<div class="nav-link" onclick="toggleDD(\''+c.v+'\')">'+c.label+' <span class="car">▾</span></div>'
+      +'<div class="mega"><div class="mega-col"><h4>'+c.icon+' '+c.label+'</h4>'+cols
+      +'<a class="viewall" onclick="setHomeCatNav(\''+c.v+'\')">View all →</a></div></div></div>';
+  });
+  document.getElementById("navLinks").innerHTML=html;
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".nav-dd")) document.querySelectorAll(".nav-dd").forEach(function(x){x.classList.remove("open")});
+});
+
+/* ===== search ===== */
+function onSearchInput(val,suggestId){
+  var box=document.getElementById(suggestId); if(!box) return;
+  val=(val||"").trim().toLowerCase();
+  if(val.length<2){ box.classList.remove("open"); box.innerHTML=""; return; }
+  var hits=[];
+  Object.keys(KEYWORDS).forEach(function(k){ if(k.indexOf(val)>-1||val.indexOf(k)>-1) hits.push(k); });
+  var prod=products.filter(function(p){ return p.name.toLowerCase().indexOf(val)>-1||p.brand.toLowerCase().indexOf(val)>-1; }).slice(0,5);
+  var html="";
+  hits.slice(0,3).forEach(function(k){
+    var kw=KEYWORDS[k];
+    html+='<div class="suggest-item" onmousedown="quickSearch(\''+k.replace(/'/g,"")+'\')"><span class="suggest-ic">🔍</span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</div>';
+  });
+  prod.forEach(function(p){
+    html+='<div class="suggest-item" onmousedown="quickSearch(\''+p.name.replace(/'/g,"").replace(/"/g,"")+'\')"><span class="suggest-ic">'+p.icon+'</span>'+p.name+'</div>';
+  });
+  if(!html) html='<div class="suggest-item"><span class="suggest-ic">🤷</span>No matches</div>';
+  box.innerHTML=html; box.classList.add("open");
+}
+function closeSuggest(id){ var el=document.getElementById(id); if(el) el.classList.remove("open"); }
+function quickSearch(term){
+  term=(term||"").trim().toLowerCase();
+  closeSuggest("mSuggest"); closeSuggest("dSuggest");
+  var kw=KEYWORDS[term];
+  if(kw){ activeShopCat=kw.cat; activeShopSubcat=kw.subcat||null; activeShopTrade=null; activeShopSearch=null; }
+  else { activeShopSearch=term; activeShopCat="all"; activeShopSubcat=null; activeShopTrade=null; }
+  var m=document.getElementById("mSearch"), d=document.getElementById("dSearch");
+  if(m) m.value=""; if(d) d.value="";
+  goPage("shop");
+}
+
+/* ===== home builders ===== */
+function buildHomeCats(){
+  document.getElementById("homeCats").innerHTML = CATS.map(function(c){
+    return '<button class="cat-tile" onclick="setHomeCatNav(\''+c.v+'\')"><span class="ic">'+c.icon+'</span><b>'+c.label+'</b><span>'+c.blurb+'</span></button>';
+  }).join("");
+}
+function buildTradeStrip(){
+  document.getElementById("tradeStrip").innerHTML = TRADES.map(function(t){
+    var n=products.filter(function(p){return p.trade===t.v}).length;
+    return '<button class="trade-chip" onclick="setHomeTradeNav(\''+t.v+'\')"><span class="ic">'+t.icon+'</span><b>'+t.label+'</b><span>'+n+' products</span></button>';
+  }).join("");
+}
+function buildTradeGrid(){
+  document.getElementById("tradeGrid").innerHTML = TRADES.map(function(t){
+    var n=products.filter(function(p){return p.trade===t.v}).length;
+    return '<button class="trade-card" onclick="setHomeTradeNav(\''+t.v+'\')"><span class="ic">'+t.icon+'</span><b>'+t.label+'</b><span>'+n+' products →</span></button>';
+  }).join("");
+}
+function homeFeatured(){
+  var hot=products.filter(function(p){return p.badge==="hot"||p.badge==="sale"});
+  var pool=hot.length>=8?hot:products.slice();
+  var sorted=pool.slice().sort(function(a,b){ return (b.rating*Math.log(b.rev+1))-(a.rating*Math.log(a.rev+1)); }).slice(0,8);
+  document.getElementById("homeFeatured").innerHTML = sorted.map(productCard).join("");
+}
+function renderReviews(){
+  document.getElementById("reviews").innerHTML = REVIEWS.map(function(r){
+    return '<div class="review"><div class="stars">'+stars(r.stars)+'</div><p>“'+r.text+'”</p><div class="who">'+r.name+' <span>· '+r.loc+'</span></div></div>';
+  }).join("");
+}
+
+/* ===== product card ===== */
+function productCard(p){
+  var badge = p.badge ? '<span class="pcard-badge badge-'+p.badge+'">'+p.badge+'</span>' : '';
+  var orig = p.orig ? '<s>'+money(p.orig)+'</s>' : '';
+  return '<div class="pcard">'
+    +'<div class="pcard-media">'+badge+'<span>'+p.icon+'</span></div>'
+    +'<div class="pcard-body">'
+    +'<div class="pcard-brand">'+p.brand+'</div>'
+    +'<div class="pcard-name">'+p.name+'</div>'
+    +'<div class="pcard-rating"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' ('+p.rev+')</div>'
+    +'<div class="pcard-foot"><div class="pcard-price"><b>'+money(p.price)+'</b>'+orig+'</div>'
+    +'<button class="pcard-add" onclick="addToCart('+p.id+')" aria-label="Add to cart">+</button></div>'
+    +'</div></div>';
+}
+
+/* ===== shop ===== */
+function renderShop(){
+  buildCatChips(); buildTradeChips(); buildSubcatBar();
+  var list=products.slice();
+  if(activeShopCat!=="all") list=list.filter(function(p){return p.cat===activeShopCat});
+  if(activeShopSubcat) list=list.filter(function(p){return p.sub===activeShopSubcat});
+  if(activeShopTrade) list=list.filter(function(p){return p.trade===activeShopTrade});
+  if(activeShopSearch){ var q=activeShopSearch; list=list.filter(function(p){return (p.name+" "+p.brand).toLowerCase().indexOf(q)>-1}); }
+
+  var title = activeShopSearch ? '“'+activeShopSearch+'”'
+            : activeShopSubcat ? (SUBCATS[activeShopCat]||[]).reduce(function(a,s){return s[0]===activeShopSubcat?s[1]:a},activeShopCat)
+            : activeShopTrade ? tradeLabel(activeShopTrade)
+            : activeShopCat!=="all" ? catLabel(activeShopCat) : "All Tools";
+  document.getElementById("shopTitle").textContent=title;
+  document.getElementById("shopCount").textContent=list.length+" product"+(list.length===1?"":"s")+(activeShopTrade?" · "+tradeLabel(activeShopTrade):"");
+
+  var grid=document.getElementById("shopGrid"), empty=document.getElementById("shopEmpty");
+  if(!list.length){ grid.innerHTML=""; empty.style.display="block"; }
+  else { empty.style.display="none"; grid.innerHTML=list.map(productCard).join(""); }
+}
+function buildCatChips(){
+  var chips='<button class="chip'+(activeShopCat==="all"?" active":"")+'" onclick="setCat(\'all\')">All</button>';
+  CATS.forEach(function(c){ chips+='<button class="chip'+(activeShopCat===c.v?" active":"")+'" onclick="setCat(\''+c.v+'\')">'+c.icon+' '+c.label+'</button>'; });
+  document.getElementById("catChips").innerHTML=chips;
+}
+function buildTradeChips(){
+  var chips='<button class="chip trade'+(!activeShopTrade?" active":"")+'" onclick="setTrade(null)">All trades</button>';
+  TRADES.forEach(function(t){ chips+='<button class="chip trade'+(activeShopTrade===t.v?" active":"")+'" onclick="setTrade(\''+t.v+'\')">'+t.icon+' '+t.label+'</button>'; });
+  document.getElementById("tradeChips").innerHTML=chips;
+}
+function buildSubcatBar(){
+  var row=document.getElementById("subcatRow");
+  if(activeShopCat==="all"){ row.style.display="none"; return; }
+  var subs=SUBCATS[activeShopCat]||[];
+  if(!subs.length){ row.style.display="none"; return; }
+  row.style.display="flex";
+  var html='<button class="subchip'+(!activeShopSubcat?" active":"")+'" onclick="setSubcat(null)">All</button>';
+  subs.forEach(function(s){ html+='<button class="subchip'+(activeShopSubcat===s[0]?" active":"")+'" onclick="setSubcat(\''+s[0]+'\')">'+s[1]+'</button>'; });
+  row.innerHTML=html;
+}
+function setCat(cat){ activeShopCat=cat; activeShopSubcat=null; activeShopSearch=null; renderShop(); }
+function setSubcat(sub){ activeShopSubcat=sub; activeShopSearch=null; renderShop(); }
+function setTrade(t){ activeShopTrade=t; activeShopSearch=null; renderShop(); }
+
+/* ===== cart ===== */
+function addToCart(id){
+  var p=products.find(function(x){return x.id===id}); if(!p) return;
+  var line=cart.find(function(c){return c.id===id});
+  if(line) line.qty++; else cart.push({id:id,name:p.name,price:p.price,icon:p.icon,qty:1});
+  updateCartCount(); showToast(p.name+" added to cart");
+}
+function updateCartCount(){
+  var n=cart.reduce(function(s,c){return s+c.qty},0);
+  var mb=document.getElementById("mCartBadge"), dc=document.getElementById("dCartCount");
+  [mb,dc].forEach(function(el){ if(!el) return; el.textContent=n; el.style.display=n?"flex":"none"; });
+}
+function changeQty(idx,delta){
+  if(!cart[idx]) return;
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  updateCartCount(); renderCart();
+}
+function removeLine(idx){ cart.splice(idx,1); updateCartCount(); renderCart(); }
+function cartTotals(){
+  var sub=cart.reduce(function(s,c){return s+c.price*c.qty},0);
+  var delivery = sub>0 && sub<750 ? 95 : 0;
+  return {sub:sub, delivery:delivery, total:sub+delivery};
+}
+function openCart(){ document.getElementById("cartOverlay").classList.add("open"); document.getElementById("cartPanel").classList.add("open"); renderCart(); }
+function closeCart(){ document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("cartPanel").classList.remove("open"); }
+function renderCart(){
+  var box=document.getElementById("cartItems"), foot=document.getElementById("cartFoot");
+  if(!cart.length){
+    box.innerHTML='<div class="cart-empty"><div class="ic">🧰</div><b>Your cart is empty</b><p>Add some tools to get started.</p></div>';
+    foot.style.display="none"; return;
+  }
+  box.innerHTML=cart.map(function(c,i){
+    return '<div class="cart-line"><div class="cart-line-media">'+c.icon+'</div>'
+      +'<div class="cart-line-info"><h4>'+c.name+'</h4><div class="price">'+money(c.price)+'</div>'
+      +'<div class="cart-line-ctrl"><button class="qty-btn" onclick="changeQty('+i+',-1)">−</button>'
+      +'<span class="qty-num">'+c.qty+'</span><button class="qty-btn" onclick="changeQty('+i+',1)">+</button>'
+      +'<button class="line-remove" onclick="removeLine('+i+')">Remove</button></div></div></div>';
+  }).join("");
+  var t=cartTotals();
+  document.getElementById("cartSub").textContent=money(t.sub);
+  document.getElementById("cartDelivery").textContent=t.delivery?money(t.delivery):"FREE";
+  document.getElementById("cartGrand").textContent=money(t.total);
+  foot.style.display="block";
+}
+
+/* ===== checkout ===== */
+function openCheckoutModal(){
+  if(!cart.length){ showToast("Your cart is empty"); return; }
+  var t=cartTotals();
+  document.getElementById("pfSummary").innerHTML=
+    '<div class="row"><span>Items ('+cart.reduce(function(s,c){return s+c.qty},0)+')</span><span>'+money(t.sub)+'</span></div>'
+    +'<div class="row"><span>Delivery</span><span>'+(t.delivery?money(t.delivery):"FREE")+'</span></div>'
+    +'<div class="row total"><span>Total</span><span>'+money(t.total)+'</span></div>';
+  document.getElementById("checkoutOverlay").classList.add("open");
+}
+function closeCheckoutModal(){ document.getElementById("checkoutOverlay").classList.remove("open"); }
+function submitToPayfast(){
+  var first=document.getElementById("pfFirstName").value.trim();
+  var email=document.getElementById("pfEmail").value.trim();
+  if(!first||!email){ showToast("Please add your name & email"); return; }
+  var t=cartTotals();
+  var pr=getLoyalty();
+  if(pr){ var earned=Math.floor(t.total/10); if(earned>0) addPoints(earned,"Order · "+money(t.total)); }
+  document.getElementById("pf_first").value=first;
+  document.getElementById("pf_last").value=document.getElementById("pfLastName").value.trim();
+  document.getElementById("pf_email").value=email;
+  document.getElementById("pf_amount").value=t.total.toFixed(2);
+  document.getElementById("pf_item").value="Tool Yard order ("+cart.reduce(function(s,c){return s+c.qty},0)+" items)";
+  showToast("Redirecting to PayFast…");
+  setTimeout(function(){
+    var form=document.getElementById("payfastForm");
+    if(form.merchant_id.value==="YOUR_MERCHANT_ID"){
+      showToast("Demo mode — add your PayFast merchant details to go live");
+      closeCheckoutModal();
+    } else { form.submit(); }
+  },700);
+}
+
+/* ===== loyalty (TradePoints) ===== */
+var LKEY="toolyard_loyalty";
+function getLoyalty(){ try{ var raw=localStorage.getItem(LKEY); return raw?JSON.parse(raw):null; }catch(e){ return null; } }
+function setLoyalty(p){ try{ localStorage.setItem(LKEY,JSON.stringify(p)); }catch(e){} }
+function tierOf(pts){ if(pts>=500) return "Master"; if(pts>=100) return "Journeyman"; return "Apprentice"; }
+function tierNext(pts){ if(pts>=500) return 500; if(pts>=100) return 500; return 100; }
+function addPoints(pts,why){
+  var p=getLoyalty(); if(!p) return;
+  p.points=(p.points||0)+pts;
+  p.history=p.history||[];
+  p.history.unshift({d:new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"short"}),pts:pts,why:why});
+  setLoyalty(p); renderAccount();
+}
+function joinLoyalty(){
+  var el=document.getElementById("loyaltyName");
+  var name=el&&el.value?el.value.trim():"";
+  if(!name){ showToast("Enter your name to join"); return; }
+  setLoyalty({name:name,points:0,history:[{d:new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"short"}),pts:0,why:"Joined TradePoints"}]});
+  showToast("Welcome to TradePoints, "+name+"!");
+  renderJoinState(); renderAccount();
+}
+function renderJoinState(){
+  var pr=getLoyalty(); var row=document.getElementById("joinRow"); if(!row) return;
+  if(pr) row.innerHTML='<div style="color:#fff;font-weight:600">You\'re in, '+pr.name+' — '+pr.points+' points and counting. <a style="color:var(--amber);cursor:pointer" onclick="goPage(\'account\')">View account →</a></div>';
+}
+function renderAccount(){
+  var wrap=document.getElementById("acctWrap"); if(!wrap) return;
+  var pr=getLoyalty();
+  if(!pr){
+    wrap.innerHTML='<div class="acct-card"><div class="acct-tier">TradePoints</div><h3 style="font-family:var(--display);font-size:1.4rem;text-transform:uppercase">Join the crew</h3>'
+      +'<p style="color:rgba(255,255,255,.75);font-size:.86rem;margin:8px 0 14px">Earn 1 point for every R10 you spend. Free to join.</p>'
+      +'<div class="join-row"><input type="text" id="acctName" placeholder="Your name"><button class="btn btn-amber" onclick="joinFromAccount()">Join free</button></div></div>';
+    return;
+  }
+  var tier=tierOf(pr.points), next=tierNext(pr.points), pct=Math.min(100,Math.round(pr.points/next*100));
+  var hist=(pr.history||[]).slice(0,8).map(function(h){ return '<div class="acct-hist-row"><span>'+h.why+' · '+h.d+'</span><b>+'+h.pts+'</b></div>'; }).join("");
+  wrap.innerHTML='<div class="acct-card"><div class="acct-tier">'+tier+'</div>'
+    +'<div class="acct-points">'+pr.points+' <small>points</small></div>'
+    +'<div class="acct-progress"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="acct-progress-label">'+(pr.points>=500?"Top tier reached — nice one!":(next-pr.points)+" points to "+(pr.points>=100?"Master":"Journeyman"))+'</div></div>'
+    +'<div class="acct-item"><div class="acct-item-icon">🧰</div><div class="acct-item-text"><h4>'+pr.name+'</h4><p>TradePoints member</p></div></div>'
+    +'<a class="acct-item" href="https://wa.me/27716430290" target="_blank" rel="noopener"><div class="acct-item-icon">💬</div><div class="acct-item-text"><h4>WhatsApp support</h4><p>Chat with the yard</p></div><span class="acct-item-arrow">›</span></a>'
+    +(hist?'<h5 style="font-family:var(--display);font-size:.9rem;text-transform:uppercase;margin:16px 0 8px">Points history</h5><div class="acct-history">'+hist+'</div>':'');
+}
+function joinFromAccount(){
+  var el=document.getElementById("acctName"); var name=el&&el.value?el.value.trim():"";
+  if(!name){ showToast("Enter your name to join"); return; }
+  setLoyalty({name:name,points:0,history:[{d:new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"short"}),pts:0,why:"Joined TradePoints"}]});
+  showToast("Welcome, "+name+"!"); renderAccount(); renderJoinState();
+}
+
+/* ===== toast ===== */
+var toastTimer;
+function showToast(msg){
+  var t=document.getElementById("toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2200);
+}
+
+/* ===== load products ===== */
+function loadProducts(){
+  return fetch("products.json",{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(data){ if(Array.isArray(data)&&data.length){ products=data; buildTradeStrip(); homeFeatured(); document.getElementById("statCount").textContent=products.length; if(currentPage==="shop") renderShop(); } })
+    .catch(function(){ /* fall back to embedded catalogue */ });
+}
+
+/* ===== init ===== */
+function __safe(name,fn){ try{ fn(); }catch(e){ if(window.__tyErr) window.__tyErr(name+": "+(e.message||e)); } }
+function init(){
+  __safe("year",function(){ document.getElementById("year").textContent=new Date().getFullYear(); });
+  __safe("navLinks",buildNavLinks);
+  __safe("menuCats",buildMenuCats);
+  __safe("homeCats",buildHomeCats);
+  __safe("tradeStrip",buildTradeStrip);
+  __safe("featured",homeFeatured);
+  __safe("reviews",renderReviews);
+  __safe("stat",function(){ document.getElementById("statCount").textContent=products.length; });
+  __safe("joinState",renderJoinState);
+  __safe("cartCount",updateCartCount);
+  __safe("products",loadProducts);
+}
+init();
+</script>
+</body>
+</html>
